@@ -1,0 +1,385 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Parceiros — LABIT&amp;E</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    :root {
+      --teal: #2BBFBF; --teal-dark: #1fa8a8; --teal-light: rgba(43,191,191,0.10);
+      --orange: #F4803A; --orange-dark: #d96a28;
+      --white: #ffffff; --gray-50: #f8fafc; --gray-100: #f1f5f9;
+      --gray-200: #e2e8f0; --gray-400: #94a3b8;
+      --gray-600: #475569; --gray-800: #1e293b; --gray-900: #0f172a;
+    }
+    html { scroll-behavior: smooth; }
+    body { font-family: 'Inter', sans-serif; color: var(--gray-800); line-height: 1.6; background: var(--white); }
+
+    /* ── NAV ── */
+    nav { position: fixed; top: 0; left: 0; right: 0; z-index: 999; height: 70px; background: rgba(255,255,255,0.97); backdrop-filter: blur(8px); box-shadow: 0 1px 0 var(--gray-200); display: flex; align-items: center; justify-content: space-between; padding: 0 2rem; }
+    .logo { text-decoration: none; display: flex; align-items: center; }
+    .logo-text { font-size: 1.55rem; font-weight: 900; letter-spacing: -1px; color: var(--teal); }
+    .logo-text em { font-style: normal; color: var(--orange); }
+    .nav-links { list-style: none; display: flex; align-items: center; gap: 0.25rem; }
+    .nav-links a { text-decoration: none; color: var(--gray-600); font-size: 0.875rem; font-weight: 500; padding: 6px 12px; border-radius: 6px; transition: color 0.2s, background 0.2s; white-space: nowrap; }
+    .nav-links a:hover   { color: var(--teal); background: var(--teal-light); }
+    .nav-links a:visited { color: var(--gray-600); }
+    .nav-links a:active  { color: var(--teal); background: var(--teal-light); }
+    .nav-links a:focus-visible { outline: 2px solid var(--teal); outline-offset: 2px; border-radius: 6px; }
+    .nav-links a.active  { color: var(--teal); font-weight: 600; background: var(--teal-light); }
+    .hamburger { display: none; flex-direction: column; justify-content: center; gap: 5px; background: none; border: none; cursor: pointer; padding: 6px; border-radius: 6px; }
+    .hamburger span { display: block; width: 22px; height: 2px; background: var(--gray-800); border-radius: 2px; transition: all 0.3s; }
+    .hamburger.open span:nth-child(1) { transform: translateY(7px) rotate(45deg); }
+    .hamburger.open span:nth-child(2) { opacity: 0; }
+    .hamburger.open span:nth-child(3) { transform: translateY(-7px) rotate(-45deg); }
+
+    /* ── PAGE HERO ── */
+    .page-hero { position: relative; height: 56vh; min-height: 400px; display: flex; align-items: center; justify-content: center; text-align: center; padding-top: 70px; overflow: hidden; }
+    .page-hero-img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: center 45%; }
+    .page-hero-overlay { position: absolute; inset: 0; background: linear-gradient(to bottom, rgba(10,20,40,0.70) 0%, rgba(10,20,40,0.50) 100%); }
+    .page-hero-content { position: relative; z-index: 2; padding: 0 2rem; max-width: 760px; }
+    .breadcrumb { display: inline-flex; align-items: center; gap: 8px; color: rgba(255,255,255,0.65); font-size: 0.82rem; font-weight: 500; margin-bottom: 1.25rem; }
+    .breadcrumb a { color: rgba(255,255,255,0.65); text-decoration: none; }
+    .breadcrumb a:hover { color: var(--white); }
+    .page-hero h1 { font-size: clamp(2.2rem, 5vw, 3.4rem); font-weight: 900; color: var(--white); letter-spacing: -1.5px; line-height: 1.1; margin-bottom: 1rem; }
+    .page-hero p { color: rgba(255,255,255,0.82); font-size: 1.02rem; line-height: 1.75; }
+
+    /* ── INTRO ── */
+    .intro-section { padding: 5rem 2rem; }
+    .intro-inner { max-width: 800px; margin: 0 auto; text-align: center; }
+    .section-tag { display: inline-block; color: var(--teal); font-size: 0.78rem; font-weight: 700; letter-spacing: 2.5px; text-transform: uppercase; margin-bottom: 0.875rem; }
+    .intro-inner p { font-size: 1.12rem; color: var(--gray-600); line-height: 1.82; }
+
+    /* ── PARTNER LOGO GRID ── */
+    .logos-section { padding: 0 2rem 5rem; }
+    .logos-inner { max-width: 1100px; margin: 0 auto; }
+    .logos-header { text-align: center; margin-bottom: 3rem; }
+    .logos-header h2 { font-size: clamp(1.6rem, 2.8vw, 2.1rem); font-weight: 800; color: var(--gray-900); letter-spacing: -0.5px; }
+    .logos-header p { margin-top: 0.6rem; font-size: 0.95rem; color: var(--gray-400); }
+
+    .logos-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.5rem; }
+    .logo-card {
+      background: var(--white);
+      border: 1.5px solid var(--gray-200);
+      border-radius: 18px;
+      padding: 2.5rem 2rem;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 1.25rem;
+      transition: border-color 0.25s, box-shadow 0.25s, transform 0.25s;
+    }
+    .logo-card:hover { border-color: var(--teal); box-shadow: 0 10px 32px rgba(43,191,191,0.12); transform: translateY(-4px); }
+    .logo-placeholder {
+      width: 100%;
+      height: 80px;
+      background: var(--gray-100);
+      border-radius: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .logo-placeholder svg { opacity: 0.35; }
+    .logo-name { font-size: 0.9rem; font-weight: 600; color: var(--gray-400); letter-spacing: 0.3px; }
+    .logo-type {
+      font-size: 0.72rem;
+      font-weight: 700;
+      letter-spacing: 1.5px;
+      text-transform: uppercase;
+      color: var(--teal);
+      background: var(--teal-light);
+      padding: 3px 10px;
+      border-radius: 100px;
+      border: 1px solid rgba(43,191,191,0.2);
+    }
+
+    /* ── BECOME A PARTNER ── */
+    .become-section { background: var(--teal); padding: 5.5rem 2rem; }
+    .become-inner { max-width: 1100px; margin: 0 auto; }
+    .become-header { text-align: center; margin-bottom: 3.5rem; }
+    .become-header h2 { font-size: clamp(1.8rem, 3.5vw, 2.5rem); font-weight: 900; color: var(--white); letter-spacing: -0.75px; margin-bottom: 0.75rem; }
+    .become-header p { color: rgba(255,255,255,0.85); font-size: 1rem; max-width: 520px; margin: 0 auto; line-height: 1.72; }
+
+    .become-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.5rem; }
+    .become-card {
+      background: rgba(255,255,255,0.12);
+      border: 1.5px solid rgba(255,255,255,0.22);
+      border-radius: 20px;
+      padding: 2.25rem 2rem;
+      transition: background 0.22s, transform 0.22s;
+    }
+    .become-card:hover { background: rgba(255,255,255,0.20); transform: translateY(-4px); }
+    .become-icon {
+      width: 60px; height: 60px;
+      background: rgba(255,255,255,0.18);
+      border-radius: 16px;
+      display: flex; align-items: center; justify-content: center;
+      margin-bottom: 1.5rem;
+    }
+    .become-card h3 { font-size: 1.1rem; font-weight: 800; color: var(--white); margin-bottom: 0.75rem; letter-spacing: -0.25px; }
+    .become-card p { font-size: 0.9rem; color: rgba(255,255,255,0.82); line-height: 1.7; margin-bottom: 1.5rem; }
+    .become-card ul { list-style: none; display: flex; flex-direction: column; gap: 0.5rem; }
+    .become-card ul li { display: flex; align-items: flex-start; gap: 0.6rem; font-size: 0.85rem; color: rgba(255,255,255,0.88); line-height: 1.5; }
+    .become-card ul li::before { content: ''; width: 6px; height: 6px; background: rgba(255,255,255,0.6); border-radius: 50%; flex-shrink: 0; margin-top: 6px; }
+
+    /* ── CTA BANNER ── */
+    .cta-banner { background: var(--orange); padding: 5.5rem 2rem; text-align: center; position: relative; overflow: hidden; }
+    .cta-banner::before { content: ''; position: absolute; top: -60px; right: -60px; width: 280px; height: 280px; background: rgba(255,255,255,0.07); border-radius: 50%; }
+    .cta-banner::after  { content: ''; position: absolute; bottom: -80px; left: -40px; width: 320px; height: 320px; background: rgba(255,255,255,0.05); border-radius: 50%; }
+    .cta-inner { position: relative; z-index: 1; }
+    .cta-banner h2 { font-size: clamp(1.8rem, 4vw, 2.8rem); font-weight: 900; color: var(--white); letter-spacing: -1px; margin-bottom: 0.75rem; line-height: 1.15; max-width: 620px; margin-left: auto; margin-right: auto; }
+    .cta-banner p { color: rgba(255,255,255,0.85); font-size: 1.02rem; margin-bottom: 2rem; max-width: 480px; margin-left: auto; margin-right: auto; }
+    .btn-white { display: inline-flex; align-items: center; gap: 8px; padding: 14px 30px; background: var(--white); color: var(--orange); border-radius: 10px; font-size: 0.95rem; font-weight: 700; text-decoration: none; transition: all 0.22s; border: none; cursor: pointer; }
+    .btn-white:hover { background: rgba(255,255,255,0.92); transform: translateY(-2px); box-shadow: 0 10px 28px rgba(0,0,0,0.18); }
+
+    /* ── FOOTER ── */
+    footer { background: var(--orange); border-top: 1px solid rgba(255,255,255,0.18); }
+    .footer-main { max-width: 1100px; margin: 0 auto; padding: 3.5rem 2rem 2.5rem; display: grid; grid-template-columns: 1.2fr 1fr; gap: 4rem; }
+    .footer-logo-text { font-size: 1.8rem; font-weight: 900; color: var(--white); letter-spacing: -1px; margin-bottom: 0.5rem; }
+    .footer-tagline { color: rgba(255,255,255,0.75); font-size: 0.9rem; margin-bottom: 1.5rem; }
+    .social-icons { display: flex; gap: 0.75rem; }
+    .social-icon { width: 40px; height: 40px; background: rgba(255,255,255,0.18); border-radius: 10px; display: flex; align-items: center; justify-content: center; text-decoration: none; transition: background 0.2s, transform 0.2s; }
+    .social-icon:hover { background: rgba(255,255,255,0.32); transform: translateY(-2px); }
+    .footer-links-col h4 { font-size: 0.85rem; font-weight: 700; color: var(--white); letter-spacing: 1.5px; text-transform: uppercase; margin-bottom: 1.25rem; }
+    .footer-links-col ul { list-style: none; display: grid; grid-template-columns: 1fr 1fr; gap: 0.6rem 1.5rem; }
+    .footer-links-col a { color: rgba(255,255,255,0.80); text-decoration: none; font-size: 0.875rem; transition: color 0.2s; }
+    .footer-links-col a:hover { color: var(--white); }
+    .footer-bottom { border-top: 1px solid rgba(255,255,255,0.18); padding: 1.25rem 2rem; text-align: center; font-size: 0.82rem; color: rgba(255,255,255,0.6); }
+
+    /* ── RESPONSIVE ── */
+    @media (max-width: 1024px) {
+      .logos-grid { grid-template-columns: repeat(2, 1fr); }
+      .become-grid { grid-template-columns: 1fr; max-width: 560px; margin: 0 auto; }
+    }
+    @media (max-width: 768px) {
+      .nav-links { display: none; position: fixed; top: 70px; left: 0; right: 0; background: var(--white); flex-direction: column; align-items: stretch; padding: 1rem 1.5rem 1.5rem; gap: 0; box-shadow: 0 16px 32px rgba(0,0,0,0.12); border-top: 1px solid var(--gray-200); }
+      .nav-links.open { display: flex; }
+      .nav-links a { padding: 12px 8px; border-radius: 8px; font-size: 1rem; }
+      .hamburger { display: flex; }
+      .logos-grid { grid-template-columns: 1fr; }
+      .footer-main { grid-template-columns: 1fr; gap: 2.5rem; padding: 2.5rem 1.5rem 2rem; }
+      .footer-links-col ul { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ── NAVBAR ── -->
+  <nav id="navbar">
+    <a href="index.html" class="logo"><span class="logo-text">LABIT<em>&amp;E</em></span></a>
+    <button class="hamburger" id="hamburger" aria-label="Abrir menu" aria-expanded="false">
+      <span></span><span></span><span></span>
+    </button>
+    <ul class="nav-links" id="nav-links">
+      <li><a href="index.html">Início</a></li>
+      <li><a href="quem-somos.html">Quem Somos</a></li>
+      <li><a href="projetos.html">Projetos</a></li>
+      <li><a href="iniciativas.html">Iniciativas</a></li>
+      <li><a href="como-contribuir.html">Como Contribuir</a></li>
+      <li><a href="parceiros.html" class="active">Parceiros</a></li>
+      <li><a href="contactos.html">Contactos</a></li>
+    </ul>
+  </nav>
+
+  <!-- ── PAGE HERO ── -->
+  <section class="page-hero">
+    <img class="page-hero-img" src="https://images.unsplash.com/photo-1600880292089-90a7e086ee0c?w=1600&q=80" alt="Parceiros LABIT&E" />
+    <div class="page-hero-overlay"></div>
+    <div class="page-hero-content">
+      <div class="breadcrumb">
+        <a href="index.html">Início</a>
+        <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="m9 18 6-6-6-6"/></svg>
+        <span>Parceiros</span>
+      </div>
+      <h1>Parceiros</h1>
+      <p>A LABIT&amp;E acredita que o impacto real só é possível através da colaboração. Cada projeto que desenvolvemos nasce da articulação entre pessoas, instituições e empresas que partilham o mesmo compromisso: criar transformação social com base na inovação e na tecnologia.</p>
+    </div>
+  </section>
+
+  <!-- ── INTRO ── -->
+  <section class="intro-section">
+    <div class="intro-inner">
+      <span class="section-tag">Colaboração com Propósito</span>
+      <p>As parcerias permitem-nos ampliar o alcance dos projetos, reforçar a sua sustentabilidade e garantir resultados concretos junto dos participantes.</p>
+    </div>
+  </section>
+
+  <!-- ── LOGOS GRID ── -->
+  <section class="logos-section">
+    <div class="logos-inner">
+      <div class="logos-header">
+        <span class="section-tag">Os Nossos Parceiros</span>
+        <h2>Quem caminha connosco</h2>
+        <p>Organizações que acreditam na transformação social através da tecnologia.</p>
+      </div>
+      <div class="logos-grid">
+
+        <div class="logo-card">
+          <div class="logo-placeholder">
+            <svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="#94a3b8" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="7" width="20" height="14" rx="2" ry="2"/><path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"/></svg>
+          </div>
+          <p class="logo-name">Nome do Parceiro</p>
+          <span class="logo-type">Institucional</span>
+        </div>
+
+        <div class="logo-card">
+          <div class="logo-placeholder">
+            <svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="#94a3b8" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="7" width="20" height="14" rx="2" ry="2"/><path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"/></svg>
+          </div>
+          <p class="logo-name">Nome do Parceiro</p>
+          <span class="logo-type">Investidor</span>
+        </div>
+
+        <div class="logo-card">
+          <div class="logo-placeholder">
+            <svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="#94a3b8" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="7" width="20" height="14" rx="2" ry="2"/><path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"/></svg>
+          </div>
+          <p class="logo-name">Nome do Parceiro</p>
+          <span class="logo-type">Implementador</span>
+        </div>
+
+        <div class="logo-card">
+          <div class="logo-placeholder">
+            <svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="#94a3b8" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="7" width="20" height="14" rx="2" ry="2"/><path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"/></svg>
+          </div>
+          <p class="logo-name">Nome do Parceiro</p>
+          <span class="logo-type">Institucional</span>
+        </div>
+
+        <div class="logo-card">
+          <div class="logo-placeholder">
+            <svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="#94a3b8" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="7" width="20" height="14" rx="2" ry="2"/><path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"/></svg>
+          </div>
+          <p class="logo-name">Nome do Parceiro</p>
+          <span class="logo-type">Investidor</span>
+        </div>
+
+        <div class="logo-card">
+          <div class="logo-placeholder">
+            <svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="#94a3b8" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="7" width="20" height="14" rx="2" ry="2"/><path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"/></svg>
+          </div>
+          <p class="logo-name">Nome do Parceiro</p>
+          <span class="logo-type">Implementador</span>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ── BECOME A PARTNER ── -->
+  <section class="become-section">
+    <div class="become-inner">
+      <div class="become-header">
+        <h2>Tipos de Parceria</h2>
+        <p>Existem três formas de se tornar parceiro da LABIT&amp;E — cada uma com um papel distinto e igualmente essencial.</p>
+      </div>
+      <div class="become-grid">
+
+        <div class="become-card">
+          <div class="become-icon">
+            <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="1" x2="12" y2="23"/><path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg>
+          </div>
+          <h3>Parceiro Investidor</h3>
+          <p>Apoia financeiramente os nossos projetos, permitindo que cheguemos a mais pessoas e criemos impacto duradouro.</p>
+          <ul>
+            <li>Financiamento de projetos específicos</li>
+            <li>Apoio à expansão de iniciativas existentes</li>
+            <li>Co-financiamento de novas áreas de atuação</li>
+          </ul>
+        </div>
+
+        <div class="become-card">
+          <div class="become-icon">
+            <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+          </div>
+          <h3>Parceiro Implementador</h3>
+          <p>Participa ativamente na concretização das iniciativas no terreno, partilhando recursos, espaços e competências.</p>
+          <ul>
+            <li>Cedência de espaços e equipamentos</li>
+            <li>Disponibilização de recursos técnicos</li>
+            <li>Participação direta nas atividades</li>
+          </ul>
+        </div>
+
+        <div class="become-card">
+          <div class="become-icon">
+            <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s-8-4.5-8-11.8A8 8 0 0 1 12 2a8 8 0 0 1 8 8.2c0 7.3-8 11.8-8 11.8z"/><circle cx="12" cy="10" r="3"/></svg>
+          </div>
+          <h3>Parceiro Institucional</h3>
+          <p>Reforça a legitimidade e o impacto da LABIT&amp;E através do apoio estratégico, da visibilidade e da rede de contactos.</p>
+          <ul>
+            <li>Apoio na comunicação e visibilidade</li>
+            <li>Acesso a redes e contactos estratégicos</li>
+            <li>Endosso institucional dos projetos</li>
+          </ul>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ── CTA BANNER ── -->
+  <section class="cta-banner">
+    <div class="cta-inner">
+      <h2>Quer fazer parte da nossa rede de parceiros?</h2>
+      <p>Junte-se às organizações que estão a construir um futuro mais justo, digital e sustentável.</p>
+      <a href="contactos.html" class="btn-white">
+        Quero Ser Parceiro
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+      </a>
+    </div>
+  </section>
+
+  <!-- ── FOOTER ── -->
+  <footer>
+    <div class="footer-main">
+      <div>
+        <div class="footer-logo-text">LABIT&amp;E</div>
+        <p class="footer-tagline">Tech for a Better Future</p>
+        <div class="social-icons">
+          <a href="#" class="social-icon" aria-label="Facebook"><svg width="20" height="20" viewBox="0 0 24 24" fill="white"><path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"/></svg></a>
+          <a href="#" class="social-icon" aria-label="Instagram"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="2" width="20" height="20" rx="5" ry="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/></svg></a>
+        </div>
+      </div>
+      <div class="footer-links-col">
+        <h4>Links Úteis</h4>
+        <ul>
+          <li><a href="contactos.html">Contactos</a></li>
+          <li><a href="#">Maps</a></li>
+          <li><a href="#">FAQ</a></li>
+          <li><a href="#">Política de Privacidade</a></li>
+          <li><a href="#">Política de Cookies</a></li>
+          <li><a href="#">Termos e Condições</a></li>
+          <li><a href="#">Livro de Reclamações</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom"><p>© 2025 LABIT&amp;E — Associação para o Impacto Social. Todos os direitos reservados.</p></div>
+  </footer>
+
+  <script>
+    const BUILT_PAGES = ['index.html','quem-somos.html','projetos.html','carreiras-tecnologicas.html','recomputar.html','crearte.html','labitevozes.html','mar-a-dentro.html','iniciativas.html','como-contribuir.html','parceiros.html'];
+    function closeMenu() { navLinks.classList.remove('open'); hamburger.classList.remove('open'); hamburger.setAttribute('aria-expanded','false'); }
+    function showToast(msg) {
+      let t = document.getElementById('nav-toast');
+      if (!t) { t = document.createElement('div'); t.id = 'nav-toast'; t.style.cssText = 'position:fixed;bottom:2rem;left:50%;transform:translateX(-50%);background:#1e293b;color:#fff;padding:12px 24px;border-radius:10px;font-size:0.9rem;font-weight:500;z-index:9999;box-shadow:0 8px 24px rgba(0,0,0,0.2);transition:opacity 0.3s'; document.body.appendChild(t); }
+      t.textContent = msg; t.style.opacity = '1'; clearTimeout(t._timer); t._timer = setTimeout(() => { t.style.opacity = '0'; }, 2500);
+    }
+    const hamburger = document.getElementById('hamburger');
+    const navLinks  = document.getElementById('nav-links');
+    hamburger.addEventListener('click', () => { const o = navLinks.classList.toggle('open'); hamburger.classList.toggle('open', o); hamburger.setAttribute('aria-expanded', o); });
+    document.addEventListener('click', e => { if (!hamburger.contains(e.target) && !navLinks.contains(e.target)) closeMenu(); });
+    navLinks.querySelectorAll('a').forEach(link => {
+      link.addEventListener('click', e => {
+        closeMenu();
+        const href = link.getAttribute('href');
+        if (href && !href.startsWith('#')) { const f = href.split('/').pop(); if (!BUILT_PAGES.includes(f)) { e.preventDefault(); showToast('Página em construção — em breve disponível'); } }
+      });
+    });
+    const navbar = document.getElementById('navbar');
+    window.addEventListener('scroll', () => { navbar.style.boxShadow = window.scrollY > 10 ? '0 2px 12px rgba(0,0,0,0.10)' : '0 1px 0 #e2e8f0'; });
+  </script>
+</body>
+</html>

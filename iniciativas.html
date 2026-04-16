@@ -1,0 +1,517 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Iniciativas — LABIT&amp;E</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    :root {
+      --teal: #2BBFBF; --teal-dark: #1fa8a8; --teal-light: rgba(43,191,191,0.10);
+      --orange: #F4803A; --orange-dark: #d96a28;
+      --white: #ffffff; --gray-50: #f8fafc; --gray-100: #f1f5f9;
+      --gray-200: #e2e8f0; --gray-400: #94a3b8;
+      --gray-600: #475569; --gray-800: #1e293b; --gray-900: #0f172a;
+    }
+    html { scroll-behavior: smooth; }
+    body { font-family: 'Inter', sans-serif; color: var(--gray-800); line-height: 1.6; background: var(--white); }
+
+    /* ── NAV ── */
+    nav { position: fixed; top: 0; left: 0; right: 0; z-index: 999; height: 70px; background: rgba(255,255,255,0.97); backdrop-filter: blur(8px); box-shadow: 0 1px 0 var(--gray-200); display: flex; align-items: center; justify-content: space-between; padding: 0 2rem; }
+    .logo { text-decoration: none; display: flex; align-items: center; }
+    .logo-text { font-size: 1.55rem; font-weight: 900; letter-spacing: -1px; color: var(--teal); }
+    .logo-text em { font-style: normal; color: var(--orange); }
+    .nav-links { list-style: none; display: flex; align-items: center; gap: 0.25rem; }
+    .nav-links a { text-decoration: none; color: var(--gray-600); font-size: 0.875rem; font-weight: 500; padding: 6px 12px; border-radius: 6px; transition: color 0.2s, background 0.2s; white-space: nowrap; }
+    .nav-links a:hover   { color: var(--teal); background: var(--teal-light); }
+    .nav-links a:visited { color: var(--gray-600); }
+    .nav-links a:active  { color: var(--teal); background: var(--teal-light); }
+    .nav-links a:focus-visible { outline: 2px solid var(--teal); outline-offset: 2px; border-radius: 6px; }
+    .nav-links a.active  { color: var(--teal); font-weight: 600; background: var(--teal-light); }
+    .hamburger { display: none; flex-direction: column; justify-content: center; gap: 5px; background: none; border: none; cursor: pointer; padding: 6px; border-radius: 6px; }
+    .hamburger span { display: block; width: 22px; height: 2px; background: var(--gray-800); border-radius: 2px; transition: all 0.3s; }
+    .hamburger.open span:nth-child(1) { transform: translateY(7px) rotate(45deg); }
+    .hamburger.open span:nth-child(2) { opacity: 0; }
+    .hamburger.open span:nth-child(3) { transform: translateY(-7px) rotate(-45deg); }
+
+    /* ── PAGE HERO ── */
+    .page-hero { position: relative; height: 52vh; min-height: 380px; display: flex; align-items: center; justify-content: center; text-align: center; padding-top: 70px; overflow: hidden; }
+    .page-hero-img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: center 45%; }
+    .page-hero-overlay { position: absolute; inset: 0; background: linear-gradient(to bottom, rgba(10,20,40,0.70) 0%, rgba(10,20,40,0.50) 100%); }
+    .page-hero-content { position: relative; z-index: 2; padding: 0 2rem; max-width: 720px; }
+    .breadcrumb { display: inline-flex; align-items: center; gap: 8px; color: rgba(255,255,255,0.65); font-size: 0.82rem; font-weight: 500; margin-bottom: 1.25rem; }
+    .breadcrumb a { color: rgba(255,255,255,0.65); text-decoration: none; }
+    .breadcrumb a:hover { color: var(--white); }
+    .page-hero h1 { font-size: clamp(2.2rem, 5vw, 3.4rem); font-weight: 900; color: var(--white); letter-spacing: -1.5px; line-height: 1.1; margin-bottom: 1rem; }
+    .page-hero p { color: rgba(255,255,255,0.80); font-size: 1.02rem; line-height: 1.7; }
+
+    /* ── FILTER BAR ── */
+    .filter-section { background: var(--white); border-bottom: 1px solid var(--gray-200); padding: 1.5rem 2rem; position: sticky; top: 70px; z-index: 90; }
+    .filter-inner { max-width: 1100px; margin: 0 auto; }
+    .filter-label { font-size: 0.75rem; font-weight: 700; letter-spacing: 2px; text-transform: uppercase; color: var(--gray-400); margin-bottom: 0.875rem; }
+    .filter-bar { display: flex; gap: 0.5rem; flex-wrap: wrap; align-items: center; }
+    .filter-btn {
+      padding: 7px 16px;
+      border-radius: 100px;
+      font-size: 0.82rem;
+      font-weight: 600;
+      cursor: pointer;
+      border: 1.5px solid var(--gray-200);
+      background: var(--white);
+      color: var(--gray-600);
+      transition: all 0.18s;
+      white-space: nowrap;
+      line-height: 1;
+    }
+    .filter-btn:hover { border-color: var(--teal); color: var(--teal); background: var(--teal-light); }
+    .filter-btn.active { background: var(--teal); color: var(--white); border-color: var(--teal); }
+    .filter-btn.todas { font-weight: 700; }
+
+    /* ── INITIATIVES SECTION ── */
+    .initiatives-section { padding: 3.5rem 2rem 5rem; }
+    .section-inner { max-width: 1100px; margin: 0 auto; }
+
+    /* Results counter */
+    .results-meta { display: flex; align-items: center; justify-content: space-between; margin-bottom: 2rem; }
+    .results-count { font-size: 0.875rem; color: var(--gray-400); font-weight: 500; }
+    .results-count strong { color: var(--gray-800); }
+
+    /* Grid */
+    .initiatives-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.75rem; }
+
+    /* Card */
+    .initiative-card {
+      background: var(--white);
+      border: 1.5px solid var(--gray-200);
+      border-radius: 18px;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      transition: border-color 0.25s, box-shadow 0.25s, transform 0.25s;
+    }
+    .initiative-card:hover { border-color: var(--teal); box-shadow: 0 12px 36px rgba(43,191,191,0.13); transform: translateY(-4px); }
+    .initiative-card.hidden { display: none; }
+
+    .card-top { padding: 1.5rem 1.5rem 0; }
+    .card-tag {
+      display: inline-block;
+      background: var(--teal-light);
+      color: var(--teal);
+      font-size: 0.7rem;
+      font-weight: 700;
+      letter-spacing: 1.2px;
+      text-transform: uppercase;
+      padding: 4px 10px;
+      border-radius: 100px;
+      margin-bottom: 1rem;
+      border: 1px solid rgba(43,191,191,0.25);
+    }
+    .card-title { font-size: 1.05rem; font-weight: 800; color: var(--gray-900); margin-bottom: 0.65rem; letter-spacing: -0.25px; line-height: 1.25; }
+    .card-desc { font-size: 0.875rem; color: var(--gray-600); line-height: 1.65; }
+
+    .card-meta { padding: 1rem 1.5rem; display: flex; align-items: center; gap: 0.5rem; }
+    .card-date { font-size: 0.8rem; color: var(--gray-400); font-weight: 500; display: flex; align-items: center; gap: 6px; }
+    .card-date svg { flex-shrink: 0; }
+    .card-date-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: var(--gray-50);
+      border: 1px solid var(--gray-200);
+      border-radius: 100px;
+      padding: 4px 12px;
+      font-size: 0.78rem;
+      color: var(--gray-600);
+      font-weight: 500;
+    }
+
+    .card-actions { padding: 0 1.5rem 1.5rem; margin-top: auto; display: flex; gap: 0.75rem; }
+    .btn-outline-teal {
+      flex: 1;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 9px 12px;
+      border-radius: 8px;
+      font-size: 0.84rem;
+      font-weight: 600;
+      text-decoration: none;
+      border: 1.5px solid var(--teal);
+      color: var(--teal);
+      background: transparent;
+      cursor: pointer;
+      transition: all 0.18s;
+    }
+    .btn-outline-teal:hover { background: var(--teal-light); }
+    .btn-filled-teal {
+      flex: 1;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 9px 12px;
+      border-radius: 8px;
+      font-size: 0.84rem;
+      font-weight: 600;
+      text-decoration: none;
+      border: 1.5px solid var(--teal);
+      color: var(--white);
+      background: var(--teal);
+      cursor: pointer;
+      transition: all 0.18s;
+    }
+    .btn-filled-teal:hover { background: var(--teal-dark); border-color: var(--teal-dark); }
+
+    /* No results message */
+    .no-results {
+      display: none;
+      text-align: center;
+      padding: 4rem 2rem;
+      grid-column: 1 / -1;
+    }
+    .no-results-icon { width: 64px; height: 64px; background: var(--gray-100); border-radius: 16px; display: flex; align-items: center; justify-content: center; margin: 0 auto 1.25rem; }
+    .no-results h3 { font-size: 1.1rem; font-weight: 700; color: var(--gray-900); margin-bottom: 0.5rem; }
+    .no-results p { font-size: 0.9rem; color: var(--gray-400); }
+
+    /* ── CTA BANNER ── */
+    .cta-banner { background: var(--orange); padding: 5rem 2rem; text-align: center; position: relative; overflow: hidden; }
+    .cta-banner::before { content: ''; position: absolute; top: -60px; right: -60px; width: 280px; height: 280px; background: rgba(255,255,255,0.07); border-radius: 50%; }
+    .cta-banner::after { content: ''; position: absolute; bottom: -80px; left: -40px; width: 320px; height: 320px; background: rgba(255,255,255,0.05); border-radius: 50%; }
+    .cta-inner { position: relative; z-index: 1; }
+    .cta-banner h2 { font-size: clamp(2rem, 4vw, 2.8rem); font-weight: 900; color: var(--white); letter-spacing: -1px; margin-bottom: 0.75rem; }
+    .cta-banner p { color: rgba(255,255,255,0.85); font-size: 1.05rem; margin-bottom: 2rem; max-width: 460px; margin-left: auto; margin-right: auto; }
+    .btn-white { display: inline-flex; align-items: center; gap: 8px; padding: 14px 28px; background: var(--white); color: var(--orange); border-radius: 10px; font-size: 0.95rem; font-weight: 700; text-decoration: none; transition: all 0.22s; border: none; cursor: pointer; }
+    .btn-white:hover { background: rgba(255,255,255,0.9); transform: translateY(-2px); box-shadow: 0 10px 28px rgba(0,0,0,0.18); }
+
+    /* ── FOOTER ── */
+    footer { background: var(--orange); border-top: 1px solid rgba(255,255,255,0.18); }
+    .footer-main { max-width: 1100px; margin: 0 auto; padding: 3.5rem 2rem 2.5rem; display: grid; grid-template-columns: 1.2fr 1fr; gap: 4rem; }
+    .footer-logo-text { font-size: 1.8rem; font-weight: 900; color: var(--white); letter-spacing: -1px; margin-bottom: 0.5rem; }
+    .footer-tagline { color: rgba(255,255,255,0.75); font-size: 0.9rem; margin-bottom: 1.5rem; }
+    .social-icons { display: flex; gap: 0.75rem; }
+    .social-icon { width: 40px; height: 40px; background: rgba(255,255,255,0.18); border-radius: 10px; display: flex; align-items: center; justify-content: center; text-decoration: none; transition: background 0.2s, transform 0.2s; }
+    .social-icon:hover { background: rgba(255,255,255,0.32); transform: translateY(-2px); }
+    .footer-links-col h4 { font-size: 0.85rem; font-weight: 700; color: var(--white); letter-spacing: 1.5px; text-transform: uppercase; margin-bottom: 1.25rem; }
+    .footer-links-col ul { list-style: none; display: grid; grid-template-columns: 1fr 1fr; gap: 0.6rem 1.5rem; }
+    .footer-links-col a { color: rgba(255,255,255,0.80); text-decoration: none; font-size: 0.875rem; transition: color 0.2s; }
+    .footer-links-col a:hover { color: var(--white); }
+    .footer-bottom { border-top: 1px solid rgba(255,255,255,0.18); padding: 1.25rem 2rem; text-align: center; font-size: 0.82rem; color: rgba(255,255,255,0.6); }
+
+    /* ── RESPONSIVE ── */
+    @media (max-width: 1024px) { .initiatives-grid { grid-template-columns: repeat(2, 1fr); } }
+    @media (max-width: 768px) {
+      .nav-links { display: none; position: fixed; top: 70px; left: 0; right: 0; background: var(--white); flex-direction: column; align-items: stretch; padding: 1rem 1.5rem 1.5rem; gap: 0; box-shadow: 0 16px 32px rgba(0,0,0,0.12); border-top: 1px solid var(--gray-200); }
+      .nav-links.open { display: flex; }
+      .nav-links a { padding: 12px 8px; border-radius: 8px; font-size: 1rem; }
+      .hamburger { display: flex; }
+      .filter-section { padding: 1.25rem 1.5rem; }
+      .filter-bar { flex-wrap: nowrap; overflow-x: auto; padding-bottom: 4px; -webkit-overflow-scrolling: touch; scrollbar-width: none; }
+      .filter-bar::-webkit-scrollbar { display: none; }
+      .initiatives-grid { grid-template-columns: 1fr; }
+      .footer-main { grid-template-columns: 1fr; gap: 2.5rem; padding: 2.5rem 1.5rem 2rem; }
+      .footer-links-col ul { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ── NAVBAR ── -->
+  <nav id="navbar">
+    <a href="index.html" class="logo"><span class="logo-text">LABIT<em>&amp;E</em></span></a>
+    <button class="hamburger" id="hamburger" aria-label="Abrir menu" aria-expanded="false">
+      <span></span><span></span><span></span>
+    </button>
+    <ul class="nav-links" id="nav-links">
+      <li><a href="index.html">Início</a></li>
+      <li><a href="quem-somos.html">Quem Somos</a></li>
+      <li><a href="projetos.html">Projetos</a></li>
+      <li><a href="iniciativas.html" class="active">Iniciativas</a></li>
+      <li><a href="como-contribuir.html">Como Contribuir</a></li>
+      <li><a href="parceiros.html">Parceiros</a></li>
+      <li><a href="contactos.html">Contactos</a></li>
+    </ul>
+  </nav>
+
+  <!-- ── PAGE HERO ── -->
+  <section class="page-hero">
+    <img class="page-hero-img" src="https://images.unsplash.com/photo-1511795409834-ef04bbd61622?w=1600&q=80" alt="Iniciativas LABIT&E" />
+    <div class="page-hero-overlay"></div>
+    <div class="page-hero-content">
+      <div class="breadcrumb">
+        <a href="index.html">Início</a>
+        <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="m9 18 6-6-6-6"/></svg>
+        <span>Iniciativas</span>
+      </div>
+      <h1>Iniciativas</h1>
+      <p>Para além dos projetos estruturados, a LABIT&amp;E desenvolve iniciativas pontuais que respondem a necessidades específicas da comunidade, promovem a participação ativa e impacto imediato.</p>
+    </div>
+  </section>
+
+  <!-- ── FILTER BAR ── -->
+  <section class="filter-section">
+    <div class="filter-inner">
+      <p class="filter-label">Filtrar por mês</p>
+      <div class="filter-bar" id="filter-bar" role="group" aria-label="Filtro por mês">
+        <button class="filter-btn todas active" data-month="todas">Todas</button>
+        <button class="filter-btn" data-month="janeiro">Janeiro</button>
+        <button class="filter-btn" data-month="fevereiro">Fevereiro</button>
+        <button class="filter-btn" data-month="março">Março</button>
+        <button class="filter-btn" data-month="abril">Abril</button>
+        <button class="filter-btn" data-month="maio">Maio</button>
+        <button class="filter-btn" data-month="junho">Junho</button>
+        <button class="filter-btn" data-month="julho">Julho</button>
+        <button class="filter-btn" data-month="agosto">Agosto</button>
+        <button class="filter-btn" data-month="setembro">Setembro</button>
+        <button class="filter-btn" data-month="outubro">Outubro</button>
+        <button class="filter-btn" data-month="novembro">Novembro</button>
+        <button class="filter-btn" data-month="dezembro">Dezembro</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ── INITIATIVES GRID ── -->
+  <section class="initiatives-section">
+    <div class="section-inner">
+
+      <div class="results-meta">
+        <p class="results-count">A mostrar <strong id="count">6</strong> iniciativas</p>
+      </div>
+
+      <div class="initiatives-grid" id="grid">
+
+        <!-- Card 1 — Janeiro -->
+        <div class="initiative-card" data-month="janeiro">
+          <div class="card-top">
+            <span class="card-tag">Carreiras Tecnológicas</span>
+            <h3 class="card-title">Workshop de Introdução à Programação</h3>
+            <p class="card-desc">Uma sessão prática de introdução ao mundo da programação destinada a jovens entre os 14 e os 18 anos. Os participantes exploram linguagens como Python e Scratch num ambiente dinâmico e acompanhado por mentores experientes.</p>
+          </div>
+          <div class="card-meta">
+            <span class="card-date-badge">
+              <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+              15 de Janeiro 2025
+            </span>
+          </div>
+          <div class="card-actions">
+            <button class="btn-outline-teal">Saber Mais</button>
+            <button class="btn-filled-teal">Participar</button>
+          </div>
+        </div>
+
+        <!-- Card 2 — Março -->
+        <div class="initiative-card" data-month="março">
+          <div class="card-top">
+            <span class="card-tag">ReComputar</span>
+            <h3 class="card-title">Campanha de Recolha de Computadores</h3>
+            <p class="card-desc">Convidamos empresas e particulares a doarem equipamentos informáticos usados. Os computadores recolhidos serão recuperados por jovens voluntários e redistribuídos a organizações sociais e famílias com necessidades identificadas.</p>
+          </div>
+          <div class="card-meta">
+            <span class="card-date-badge">
+              <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+              5 de Março 2025
+            </span>
+          </div>
+          <div class="card-actions">
+            <button class="btn-outline-teal">Saber Mais</button>
+            <button class="btn-filled-teal">Participar</button>
+          </div>
+        </div>
+
+        <!-- Card 3 — Março -->
+        <div class="initiative-card" data-month="março">
+          <div class="card-top">
+            <span class="card-tag">CreARTE</span>
+            <h3 class="card-title">Concerto Inclusivo — Som e Vibração</h3>
+            <p class="card-desc">Uma experiência musical única que une jovens surdos e ouvintes num concerto interativo. Através de tecnologias hápticas e visuais, todos os participantes vivenciam a música de forma imersiva, quebrando barreiras sensoriais e promovendo a inclusão.</p>
+          </div>
+          <div class="card-meta">
+            <span class="card-date-badge">
+              <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+              22 de Março 2025
+            </span>
+          </div>
+          <div class="card-actions">
+            <button class="btn-outline-teal">Saber Mais</button>
+            <button class="btn-filled-teal">Participar</button>
+          </div>
+        </div>
+
+        <!-- Card 4 — Junho -->
+        <div class="initiative-card" data-month="junho">
+          <div class="card-top">
+            <span class="card-tag">LABIT&amp;E + Vozes</span>
+            <h3 class="card-title">Chá das 5 — Encontros Semanais</h3>
+            <p class="card-desc">Encontros semanais de convívio, partilha e conexão intergeracional. Num ambiente acolhedor e descontraído, seniores e jovens partilham histórias, experiências e aprendem uns com os outros em torno de uma chávena de chá.</p>
+          </div>
+          <div class="card-meta">
+            <span class="card-date-badge">
+              <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+              Semanal · Às quintas, 17h00
+            </span>
+          </div>
+          <div class="card-actions">
+            <button class="btn-outline-teal">Saber Mais</button>
+            <button class="btn-filled-teal">Participar</button>
+          </div>
+        </div>
+
+        <!-- Card 5 — Setembro -->
+        <div class="initiative-card" data-month="setembro">
+          <div class="card-top">
+            <span class="card-tag">Mar a Dentro</span>
+            <h3 class="card-title">Passeio Náutico de Outono</h3>
+            <p class="card-desc">Uma tarde de navegação pelo estuário do Tejo com jovens e seniores. Durante o passeio, os participantes aprendem técnicas básicas de vela, conhecem a história marítima de Lisboa e descobrem a riqueza natural e cultural do nosso litoral.</p>
+          </div>
+          <div class="card-meta">
+            <span class="card-date-badge">
+              <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+              14 de Setembro 2025
+            </span>
+          </div>
+          <div class="card-actions">
+            <button class="btn-outline-teal">Saber Mais</button>
+            <button class="btn-filled-teal">Participar</button>
+          </div>
+        </div>
+
+        <!-- Card 6 — Dezembro -->
+        <div class="initiative-card" data-month="dezembro">
+          <div class="card-top">
+            <span class="card-tag">LABIT&amp;E + Vozes</span>
+            <h3 class="card-title">Fórum de Cidadania Sénior 2025</h3>
+            <p class="card-desc">Um espaço de diálogo aberto entre gerações sobre participação cívica, direitos digitais e o papel ativo dos seniores na sociedade contemporânea. O fórum inclui painéis de debate, partilha de experiências e conclusões transmitidas ao Conselho Científico da LABIT&amp;E.</p>
+          </div>
+          <div class="card-meta">
+            <span class="card-date-badge">
+              <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+              5 de Dezembro 2025
+            </span>
+          </div>
+          <div class="card-actions">
+            <button class="btn-outline-teal">Saber Mais</button>
+            <button class="btn-filled-teal">Participar</button>
+          </div>
+        </div>
+
+      </div><!-- /grid -->
+
+      <!-- No results state -->
+      <div class="no-results" id="no-results">
+        <div class="no-results-icon">
+          <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#94a3b8" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+        </div>
+        <h3>Sem iniciativas para este mês</h3>
+        <p>Não existem iniciativas agendadas para o mês selecionado. Consulta os outros meses ou volta em breve.</p>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ── CTA BANNER ── -->
+  <section class="cta-banner">
+    <div class="cta-inner">
+      <h2>Junta-te a Nós</h2>
+      <p>Participa nas nossas iniciativas e faz parte da mudança.</p>
+      <a href="como-contribuir.html" class="btn-white">
+        Como Contribuir
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+      </a>
+    </div>
+  </section>
+
+  <!-- ── FOOTER ── -->
+  <footer>
+    <div class="footer-main">
+      <div>
+        <div class="footer-logo-text">LABIT&amp;E</div>
+        <p class="footer-tagline">Tech for a Better Future</p>
+        <div class="social-icons">
+          <a href="#" class="social-icon" aria-label="Facebook"><svg width="20" height="20" viewBox="0 0 24 24" fill="white"><path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"/></svg></a>
+          <a href="#" class="social-icon" aria-label="Instagram"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="2" width="20" height="20" rx="5" ry="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/></svg></a>
+        </div>
+      </div>
+      <div class="footer-links-col">
+        <h4>Links Úteis</h4>
+        <ul>
+          <li><a href="contactos.html">Contactos</a></li>
+          <li><a href="#">Maps</a></li>
+          <li><a href="#">FAQ</a></li>
+          <li><a href="#">Política de Privacidade</a></li>
+          <li><a href="#">Política de Cookies</a></li>
+          <li><a href="#">Termos e Condições</a></li>
+          <li><a href="#">Livro de Reclamações</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom"><p>© 2025 LABIT&amp;E — Associação para o Impacto Social. Todos os direitos reservados.</p></div>
+  </footer>
+
+  <script>
+    // ── Month filter ──────────────────────────────────────────────
+    const filterBtns  = document.querySelectorAll('.filter-btn');
+    const cards       = document.querySelectorAll('.initiative-card');
+    const countEl     = document.getElementById('count');
+    const noResults   = document.getElementById('no-results');
+    let   activeMonth = 'todas';
+
+    function applyFilter(month) {
+      activeMonth = month;
+
+      // Update button states
+      filterBtns.forEach(b => b.classList.toggle('active', b.dataset.month === month));
+
+      // Show/hide cards
+      let visible = 0;
+      cards.forEach(card => {
+        const match = month === 'todas' || card.dataset.month === month;
+        card.classList.toggle('hidden', !match);
+        if (match) visible++;
+      });
+
+      countEl.textContent = visible;
+      noResults.style.display = visible === 0 ? 'block' : 'none';
+    }
+
+    filterBtns.forEach(btn => {
+      btn.addEventListener('click', () => {
+        const month = btn.dataset.month;
+        // Clicking active non-"todas" month deselects → back to all
+        if (month !== 'todas' && month === activeMonth) {
+          applyFilter('todas');
+        } else {
+          applyFilter(month);
+        }
+      });
+    });
+
+    // ── Nav / hamburger ───────────────────────────────────────────
+    const BUILT_PAGES = ['index.html','quem-somos.html','projetos.html','carreiras-tecnologicas.html','recomputar.html','crearte.html','labitevozes.html','mar-a-dentro.html','iniciativas.html'];
+
+    function closeMenu() {
+      navLinks.classList.remove('open');
+      hamburger.classList.remove('open');
+      hamburger.setAttribute('aria-expanded','false');
+    }
+    function showToast(msg) {
+      let t = document.getElementById('nav-toast');
+      if (!t) { t = document.createElement('div'); t.id = 'nav-toast'; t.style.cssText = 'position:fixed;bottom:2rem;left:50%;transform:translateX(-50%);background:#1e293b;color:#fff;padding:12px 24px;border-radius:10px;font-size:0.9rem;font-weight:500;z-index:9999;box-shadow:0 8px 24px rgba(0,0,0,0.2);transition:opacity 0.3s'; document.body.appendChild(t); }
+      t.textContent = msg; t.style.opacity = '1'; clearTimeout(t._timer); t._timer = setTimeout(() => { t.style.opacity = '0'; }, 2500);
+    }
+
+    const hamburger = document.getElementById('hamburger');
+    const navLinks  = document.getElementById('nav-links');
+    hamburger.addEventListener('click', () => { const o = navLinks.classList.toggle('open'); hamburger.classList.toggle('open', o); hamburger.setAttribute('aria-expanded', o); });
+    document.addEventListener('click', e => { if (!hamburger.contains(e.target) && !navLinks.contains(e.target)) closeMenu(); });
+    navLinks.querySelectorAll('a').forEach(link => {
+      link.addEventListener('click', e => {
+        closeMenu();
+        const href = link.getAttribute('href');
+        if (href && !href.startsWith('#')) { const f = href.split('/').pop(); if (!BUILT_PAGES.includes(f)) { e.preventDefault(); showToast('Página em construção — em breve disponível'); } }
+      });
+    });
+
+    const navbar = document.getElementById('navbar');
+    window.addEventListener('scroll', () => { navbar.style.boxShadow = window.scrollY > 10 ? '0 2px 12px rgba(0,0,0,0.10)' : '0 1px 0 #e2e8f0'; });
+  </script>
+</body>
+</html>

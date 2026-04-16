@@ -1,0 +1,276 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Projetos — LABIT&amp;E</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    :root {
+      --teal: #2BBFBF; --teal-dark: #1fa8a8; --teal-light: rgba(43,191,191,0.10);
+      --orange: #F4803A; --orange-dark: #d96a28;
+      --white: #ffffff; --gray-50: #f8fafc; --gray-100: #f1f5f9;
+      --gray-200: #e2e8f0; --gray-400: #94a3b8; --gray-600: #475569;
+      --gray-800: #1e293b; --gray-900: #0f172a;
+    }
+    html { scroll-behavior: smooth; }
+    body { font-family: 'Inter', sans-serif; color: var(--gray-800); line-height: 1.6; background: var(--white); }
+
+    /* NAV */
+    nav { position: fixed; top: 0; left: 0; right: 0; z-index: 999; height: 70px; background: rgba(255,255,255,0.97); backdrop-filter: blur(8px); box-shadow: 0 1px 0 var(--gray-200); display: flex; align-items: center; justify-content: space-between; padding: 0 2rem; }
+    .logo { text-decoration: none; display: flex; align-items: center; }
+    .logo-text { font-size: 1.55rem; font-weight: 900; letter-spacing: -1px; color: var(--teal); }
+    .logo-text em { font-style: normal; color: var(--orange); }
+    .nav-links { list-style: none; display: flex; align-items: center; gap: 0.25rem; }
+    .nav-links a { text-decoration: none; color: var(--gray-600); font-size: 0.875rem; font-weight: 500; padding: 6px 12px; border-radius: 6px; transition: color 0.2s, background 0.2s; white-space: nowrap; }
+    .nav-links a:hover   { color: var(--teal); background: var(--teal-light); }
+    .nav-links a:visited { color: var(--gray-600); }
+    .nav-links a:active  { color: var(--teal); background: var(--teal-light); }
+    .nav-links a:focus-visible { outline: 2px solid var(--teal); outline-offset: 2px; border-radius: 6px; }
+    .nav-links a.active  { color: var(--teal); font-weight: 600; background: var(--teal-light); }
+    .hamburger { display: none; flex-direction: column; justify-content: center; gap: 5px; background: none; border: none; cursor: pointer; padding: 6px; border-radius: 6px; }
+    .hamburger span { display: block; width: 22px; height: 2px; background: var(--gray-800); border-radius: 2px; transition: all 0.3s; }
+    .hamburger.open span:nth-child(1) { transform: translateY(7px) rotate(45deg); }
+    .hamburger.open span:nth-child(2) { opacity: 0; }
+    .hamburger.open span:nth-child(3) { transform: translateY(-7px) rotate(-45deg); }
+
+    /* PAGE HERO */
+    .page-hero { position: relative; height: 52vh; min-height: 380px; display: flex; align-items: center; justify-content: center; text-align: center; padding-top: 70px; overflow: hidden; }
+    .page-hero-img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: center 40%; }
+    .page-hero-overlay { position: absolute; inset: 0; background: linear-gradient(to bottom, rgba(10,20,40,0.68) 0%, rgba(10,20,40,0.50) 100%); }
+    .page-hero-content { position: relative; z-index: 2; padding: 0 2rem; }
+    .breadcrumb { display: inline-flex; align-items: center; gap: 8px; color: rgba(255,255,255,0.65); font-size: 0.82rem; font-weight: 500; margin-bottom: 1.25rem; }
+    .breadcrumb a { color: rgba(255,255,255,0.65); text-decoration: none; }
+    .breadcrumb a:hover { color: var(--white); }
+    .page-hero h1 { font-size: clamp(2.2rem, 5vw, 3.4rem); font-weight: 900; color: var(--white); letter-spacing: -1.5px; line-height: 1.1; margin-bottom: 1rem; }
+    .page-hero p { color: rgba(255,255,255,0.80); font-size: 1.05rem; max-width: 640px; margin: 0 auto; line-height: 1.7; }
+
+    /* SECTIONS */
+    .section { padding: 5rem 2rem; }
+    .section-alt { background: var(--gray-50); }
+    .section-inner { max-width: 1100px; margin: 0 auto; }
+    .section-tag { display: inline-block; color: var(--teal); font-size: 0.78rem; font-weight: 700; letter-spacing: 2.5px; text-transform: uppercase; margin-bottom: 0.75rem; }
+    .section-title { font-size: clamp(1.75rem, 3vw, 2.4rem); font-weight: 800; color: var(--gray-900); letter-spacing: -0.75px; line-height: 1.15; }
+
+    /* INTRO */
+    .intro-block { text-align: center; max-width: 700px; margin: 0 auto; }
+    .intro-block p { font-size: 1.1rem; color: var(--gray-600); line-height: 1.8; }
+    .intro-block p strong { color: var(--gray-900); }
+
+    /* PROJECT CARDS */
+    .projects-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 2rem; }
+
+    .project-card { background: var(--white); border: 1.5px solid var(--gray-200); border-radius: 20px; overflow: hidden; transition: border-color 0.25s, box-shadow 0.25s, transform 0.25s; display: flex; flex-direction: column; }
+    .project-card:hover { border-color: var(--teal); box-shadow: 0 16px 48px rgba(43,191,191,0.15); transform: translateY(-6px); }
+    .project-card-photo { position: relative; aspect-ratio: 16/10; overflow: hidden; }
+    .project-card-photo img { width: 100%; height: 100%; object-fit: cover; transition: transform 0.4s; }
+    .project-card:hover .project-card-photo img { transform: scale(1.05); }
+    .project-card-badge { position: absolute; top: 1rem; left: 1rem; background: var(--teal); color: var(--white); font-size: 0.72rem; font-weight: 700; letter-spacing: 1.5px; text-transform: uppercase; padding: 5px 12px; border-radius: 100px; }
+    .project-card-body { padding: 1.75rem; flex: 1; display: flex; flex-direction: column; }
+    .project-card-body h3 { font-size: 1.15rem; font-weight: 800; color: var(--gray-900); margin-bottom: 0.6rem; letter-spacing: -0.3px; }
+    .project-card-body p { font-size: 0.9rem; color: var(--gray-600); line-height: 1.65; flex: 1; margin-bottom: 1.5rem; }
+    .btn-project { display: inline-flex; align-items: center; gap: 6px; padding: 10px 20px; background: var(--teal-light); color: var(--teal); border-radius: 8px; font-size: 0.875rem; font-weight: 600; text-decoration: none; transition: all 0.2s; border: 1.5px solid rgba(43,191,191,0.3); align-self: flex-start; }
+    .btn-project:hover { background: var(--teal); color: var(--white); border-color: var(--teal); transform: translateX(2px); }
+
+    /* FOOTER */
+    footer { background: var(--orange); border-top: 1px solid rgba(255,255,255,0.18); }
+    .footer-main { max-width: 1100px; margin: 0 auto; padding: 3.5rem 2rem 2.5rem; display: grid; grid-template-columns: 1.2fr 1fr; gap: 4rem; }
+    .footer-logo-text { font-size: 1.8rem; font-weight: 900; color: var(--white); letter-spacing: -1px; margin-bottom: 0.5rem; }
+    .footer-tagline { color: rgba(255,255,255,0.75); font-size: 0.9rem; margin-bottom: 1.5rem; }
+    .social-icons { display: flex; gap: 0.75rem; }
+    .social-icon { width: 40px; height: 40px; background: rgba(255,255,255,0.18); border-radius: 10px; display: flex; align-items: center; justify-content: center; text-decoration: none; transition: background 0.2s, transform 0.2s; }
+    .social-icon:hover { background: rgba(255,255,255,0.32); transform: translateY(-2px); }
+    .footer-links-col h4 { font-size: 0.85rem; font-weight: 700; color: var(--white); letter-spacing: 1.5px; text-transform: uppercase; margin-bottom: 1.25rem; }
+    .footer-links-col ul { list-style: none; display: grid; grid-template-columns: 1fr 1fr; gap: 0.6rem 1.5rem; }
+    .footer-links-col a { color: rgba(255,255,255,0.80); text-decoration: none; font-size: 0.875rem; transition: color 0.2s; }
+    .footer-links-col a:hover { color: var(--white); }
+    .footer-bottom { border-top: 1px solid rgba(255,255,255,0.18); padding: 1.25rem 2rem; text-align: center; font-size: 0.82rem; color: rgba(255,255,255,0.6); }
+
+    /* RESPONSIVE */
+    @media (max-width: 1024px) { .projects-grid { grid-template-columns: repeat(2, 1fr); } }
+    @media (max-width: 768px) {
+      .nav-links { display: none; position: fixed; top: 70px; left: 0; right: 0; background: var(--white); flex-direction: column; align-items: stretch; padding: 1rem 1.5rem 1.5rem; gap: 0; box-shadow: 0 16px 32px rgba(0,0,0,0.12); border-top: 1px solid var(--gray-200); }
+      .nav-links.open { display: flex; }
+      .nav-links a { padding: 12px 8px; border-radius: 8px; font-size: 1rem; }
+      .hamburger { display: flex; }
+      .projects-grid { grid-template-columns: 1fr; }
+      .footer-main { grid-template-columns: 1fr; gap: 2.5rem; padding: 2.5rem 1.5rem 2rem; }
+      .footer-links-col ul { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+
+  <nav id="navbar">
+    <a href="index.html" class="logo"><span class="logo-text">LABIT<em>&amp;E</em></span></a>
+    <button class="hamburger" id="hamburger" aria-label="Abrir menu" aria-expanded="false">
+      <span></span><span></span><span></span>
+    </button>
+    <ul class="nav-links" id="nav-links">
+      <li><a href="index.html">Início</a></li>
+      <li><a href="quem-somos.html">Quem Somos</a></li>
+      <li><a href="projetos.html" class="active">Projetos</a></li>
+      <li><a href="iniciativas.html">Iniciativas</a></li>
+      <li><a href="como-contribuir.html">Como Contribuir</a></li>
+      <li><a href="parceiros.html">Parceiros</a></li>
+      <li><a href="contactos.html">Contactos</a></li>
+    </ul>
+  </nav>
+
+  <section class="page-hero">
+    <img class="page-hero-img" src="https://images.unsplash.com/photo-1552664730-d307ca884978?w=1600&q=80" alt="Projetos LABIT&E" />
+    <div class="page-hero-overlay"></div>
+    <div class="page-hero-content">
+      <div class="breadcrumb">
+        <a href="index.html">Início</a>
+        <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="m9 18 6-6-6-6"/></svg>
+        <span>Projetos</span>
+      </div>
+      <h1>Os Nossos Projetos</h1>
+      <p>Na LABIT&amp;E, utilizamos a tecnologia e a inovação para promover mudanças sociais significativas e sustentáveis, especialmente para jovens e idosos.</p>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="section-inner">
+      <div class="intro-block">
+        <span class="section-tag">Linhas de Ação</span>
+        <p style="margin-top:0.75rem">As nossas principais linhas de ação centram-se nas áreas das <strong>Artes</strong>, <strong>Envelhecimento Ativo</strong>, <strong>Economia Azul</strong>, <strong>Inovação</strong>, <strong>Tecnologia</strong> e <strong>Ambiente</strong>.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="section section-alt">
+    <div class="section-inner">
+      <div class="projects-grid">
+
+        <div class="project-card">
+          <div class="project-card-photo">
+            <img src="https://images.unsplash.com/photo-1571171637578-41bc2dd41cd2?w=800&q=80" alt="Carreiras Tecnológicas" />
+            <span class="project-card-badge">Mentoria de Jovens</span>
+          </div>
+          <div class="project-card-body">
+            <h3>Carreiras Tecnológicas</h3>
+            <p>Sensibilizamos jovens para carreiras em TI, com visitas a escritórios e empresas tecnológicas que abrem novas perspetivas profissionais.</p>
+            <a href="carreiras-tecnologicas.html" class="btn-project">
+              Ver Projeto
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+            </a>
+          </div>
+        </div>
+
+        <div class="project-card">
+          <div class="project-card-photo">
+            <img src="https://images.unsplash.com/photo-1518770660439-4636190af475?w=800&q=80" alt="ReComputar" />
+            <span class="project-card-badge">Digitalização Social</span>
+          </div>
+          <div class="project-card-body">
+            <h3>ReComputar</h3>
+            <p>Recuperação e redistribuição de computadores usados, desenvolvendo competências técnicas em jovens e apoiando organizações sociais.</p>
+            <a href="recomputar.html" class="btn-project">
+              Ver Projeto
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+            </a>
+          </div>
+        </div>
+
+        <div class="project-card">
+          <div class="project-card-photo">
+            <img src="https://images.unsplash.com/photo-1511671782779-c97d3d27a1d4?w=800&q=80" alt="CreARTE" />
+            <span class="project-card-badge">Artes e Cultura</span>
+          </div>
+          <div class="project-card-body">
+            <h3>CreARTE</h3>
+            <p>Inclusão da comunidade surda através da música e arte sonora, usando tecnologias de baixo custo para eliminar barreiras tradicionais.</p>
+            <a href="crearte.html" class="btn-project">
+              Ver Projeto
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+            </a>
+          </div>
+        </div>
+
+        <div class="project-card">
+          <div class="project-card-photo">
+            <img src="https://images.unsplash.com/photo-1524660988542-c440de9c0fde?w=800&q=80" alt="LABIT&E + Vozes" />
+            <span class="project-card-badge">Envelhecimento Ativo</span>
+          </div>
+          <div class="project-card-body">
+            <h3>LABIT&amp;E + Vozes</h3>
+            <p>Espaços de escuta e diálogo intergeracional, incluindo o podcast "Vozes com Mais Vida" e os encontros semanais "Chá das 5".</p>
+            <a href="labitevozes.html" class="btn-project">
+              Ver Projeto
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+            </a>
+          </div>
+        </div>
+
+        <div class="project-card">
+          <div class="project-card-photo">
+            <img src="https://images.unsplash.com/photo-1505142468610-359e7d316be0?w=800&q=80" alt="Mar a Dentro" />
+            <span class="project-card-badge">Cultura do Mar</span>
+          </div>
+          <div class="project-card-body">
+            <h3>Mar a Dentro</h3>
+            <p>Democratização da cultura náutica para jovens e seniores, com passeios de barco e ensino prático de marinharia.</p>
+            <a href="mar-a-dentro.html" class="btn-project">
+              Ver Projeto
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+            </a>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <div class="footer-main">
+      <div>
+        <div class="footer-logo-text">LABIT&amp;E</div>
+        <p class="footer-tagline">Tech for a Better Future</p>
+        <div class="social-icons">
+          <a href="#" class="social-icon" aria-label="Facebook"><svg width="20" height="20" viewBox="0 0 24 24" fill="white"><path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"/></svg></a>
+          <a href="#" class="social-icon" aria-label="Instagram"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="2" width="20" height="20" rx="5" ry="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/></svg></a>
+        </div>
+      </div>
+      <div class="footer-links-col">
+        <h4>Links Úteis</h4>
+        <ul>
+          <li><a href="contactos.html">Contactos</a></li>
+          <li><a href="#">Maps</a></li>
+          <li><a href="#">FAQ</a></li>
+          <li><a href="#">Política de Privacidade</a></li>
+          <li><a href="#">Política de Cookies</a></li>
+          <li><a href="#">Termos e Condições</a></li>
+          <li><a href="#">Livro de Reclamações</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom"><p>© 2025 LABIT&amp;E — Associação para o Impacto Social. Todos os direitos reservados.</p></div>
+  </footer>
+
+  <script>
+    const BUILT_PAGES = ['index.html','quem-somos.html','projetos.html','carreiras-tecnologicas.html','recomputar.html','crearte.html','labitevozes.html','mar-a-dentro.html'];
+    function closeMenu() { navLinks.classList.remove('open'); hamburger.classList.remove('open'); hamburger.setAttribute('aria-expanded','false'); }
+    function showToast(msg) {
+      let t = document.getElementById('nav-toast');
+      if (!t) { t = document.createElement('div'); t.id = 'nav-toast'; t.style.cssText = 'position:fixed;bottom:2rem;left:50%;transform:translateX(-50%);background:#1e293b;color:#fff;padding:12px 24px;border-radius:10px;font-size:0.9rem;font-weight:500;z-index:9999;box-shadow:0 8px 24px rgba(0,0,0,0.2);transition:opacity 0.3s'; document.body.appendChild(t); }
+      t.textContent = msg; t.style.opacity = '1'; clearTimeout(t._timer); t._timer = setTimeout(() => { t.style.opacity = '0'; }, 2500);
+    }
+    const hamburger = document.getElementById('hamburger');
+    const navLinks  = document.getElementById('nav-links');
+    hamburger.addEventListener('click', () => { const o = navLinks.classList.toggle('open'); hamburger.classList.toggle('open', o); hamburger.setAttribute('aria-expanded', o); });
+    document.addEventListener('click', e => { if (!hamburger.contains(e.target) && !navLinks.contains(e.target)) closeMenu(); });
+    navLinks.querySelectorAll('a').forEach(link => {
+      link.addEventListener('click', e => {
+        closeMenu();
+        const href = link.getAttribute('href');
+        if (href && !href.startsWith('#')) { const f = href.split('/').pop(); if (!BUILT_PAGES.includes(f)) { e.preventDefault(); showToast('Página em construção — em breve disponível'); } }
+      });
+    });
+    const navbar = document.getElementById('navbar');
+    window.addEventListener('scroll', () => { navbar.style.boxShadow = window.scrollY > 10 ? '0 2px 12px rgba(0,0,0,0.10)' : '0 1px 0 #e2e8f0'; });
+  </script>
+</body>
+</html>

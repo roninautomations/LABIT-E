@@ -1,0 +1,571 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Contactos — LABIT&amp;E</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    :root {
+      --teal: #2BBFBF; --teal-dark: #1fa8a8; --teal-light: rgba(43,191,191,0.10);
+      --orange: #F4803A; --orange-dark: #d96a28;
+      --white: #ffffff; --gray-50: #f8fafc; --gray-100: #f1f5f9;
+      --gray-200: #e2e8f0; --gray-400: #94a3b8;
+      --gray-600: #475569; --gray-800: #1e293b; --gray-900: #0f172a;
+    }
+    html { scroll-behavior: smooth; }
+    body { font-family: 'Inter', sans-serif; color: var(--gray-800); line-height: 1.6; background: var(--white); }
+
+    /* ── NAV ── */
+    nav { position: fixed; top: 0; left: 0; right: 0; z-index: 999; height: 70px; background: rgba(255,255,255,0.97); backdrop-filter: blur(8px); box-shadow: 0 1px 0 var(--gray-200); display: flex; align-items: center; justify-content: space-between; padding: 0 2rem; }
+    .logo { text-decoration: none; display: flex; align-items: center; }
+    .logo-text { font-size: 1.55rem; font-weight: 900; letter-spacing: -1px; color: var(--teal); }
+    .logo-text em { font-style: normal; color: var(--orange); }
+    .nav-links { list-style: none; display: flex; align-items: center; gap: 0.25rem; }
+    .nav-links a { text-decoration: none; color: var(--gray-600); font-size: 0.875rem; font-weight: 500; padding: 6px 12px; border-radius: 6px; transition: color 0.2s, background 0.2s; white-space: nowrap; }
+    .nav-links a:hover   { color: var(--teal); background: var(--teal-light); }
+    .nav-links a:visited { color: var(--gray-600); }
+    .nav-links a:active  { color: var(--teal); background: var(--teal-light); }
+    .nav-links a:focus-visible { outline: 2px solid var(--teal); outline-offset: 2px; border-radius: 6px; }
+    .nav-links a.active  { color: var(--teal); font-weight: 600; background: var(--teal-light); }
+    .hamburger { display: none; flex-direction: column; justify-content: center; gap: 5px; background: none; border: none; cursor: pointer; padding: 6px; border-radius: 6px; }
+    .hamburger span { display: block; width: 22px; height: 2px; background: var(--gray-800); border-radius: 2px; transition: all 0.3s; }
+    .hamburger.open span:nth-child(1) { transform: translateY(7px) rotate(45deg); }
+    .hamburger.open span:nth-child(2) { opacity: 0; }
+    .hamburger.open span:nth-child(3) { transform: translateY(-7px) rotate(-45deg); }
+
+    /* ── PAGE HERO ── */
+    .page-hero { position: relative; height: 46vh; min-height: 340px; display: flex; align-items: center; justify-content: center; text-align: center; padding-top: 70px; overflow: hidden; }
+    .page-hero-img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: center 55%; }
+    .page-hero-overlay { position: absolute; inset: 0; background: linear-gradient(to bottom, rgba(10,20,40,0.70) 0%, rgba(10,20,40,0.52) 100%); }
+    .page-hero-content { position: relative; z-index: 2; padding: 0 2rem; }
+    .breadcrumb { display: inline-flex; align-items: center; gap: 8px; color: rgba(255,255,255,0.65); font-size: 0.82rem; font-weight: 500; margin-bottom: 1.25rem; }
+    .breadcrumb a { color: rgba(255,255,255,0.65); text-decoration: none; }
+    .breadcrumb a:hover { color: var(--white); }
+    .page-hero h1 { font-size: clamp(2.2rem, 5vw, 3.4rem); font-weight: 900; color: var(--white); letter-spacing: -1.5px; line-height: 1.1; margin-bottom: 0.875rem; }
+    .page-hero p { color: rgba(255,255,255,0.82); font-size: 1.05rem; }
+
+    /* ── CONTACT SECTION ── */
+    .contact-section { padding: 5.5rem 2rem; }
+    .contact-inner { max-width: 1100px; margin: 0 auto; display: grid; grid-template-columns: 1fr 1.4fr; gap: 5rem; align-items: start; }
+
+    /* Left column */
+    .contact-info-col {}
+    .col-tag { display: inline-block; color: var(--teal); font-size: 0.75rem; font-weight: 700; letter-spacing: 2.5px; text-transform: uppercase; margin-bottom: 0.75rem; }
+    .col-title { font-size: clamp(1.5rem, 2.5vw, 1.9rem); font-weight: 800; color: var(--gray-900); letter-spacing: -0.5px; line-height: 1.2; margin-bottom: 2rem; }
+
+    .contact-items { display: flex; flex-direction: column; gap: 1.25rem; margin-bottom: 2.5rem; }
+    .contact-item { display: flex; align-items: flex-start; gap: 1rem; }
+    .contact-item-icon { width: 44px; height: 44px; background: var(--teal-light); border-radius: 12px; display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
+    .contact-item-text p:first-child { font-size: 0.75rem; font-weight: 700; letter-spacing: 1.5px; text-transform: uppercase; color: var(--gray-400); margin-bottom: 2px; }
+    .contact-item-text a,
+    .contact-item-text span { font-size: 0.975rem; font-weight: 600; color: var(--gray-800); text-decoration: none; transition: color 0.18s; }
+    .contact-item-text a:hover { color: var(--teal); }
+
+    /* Map placeholder */
+    .map-placeholder { background: var(--gray-100); border: 1.5px solid var(--gray-200); border-radius: 16px; height: 220px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 0.75rem; color: var(--gray-400); }
+    .map-placeholder p { font-size: 0.875rem; font-weight: 500; }
+
+    /* Right column — Form */
+    .contact-form-col {}
+    .form-card { background: var(--white); border: 1.5px solid var(--gray-200); border-radius: 20px; padding: 2.5rem; box-shadow: 0 4px 24px rgba(0,0,0,0.05); }
+    .form-card h3 { font-size: 1.2rem; font-weight: 800; color: var(--gray-900); margin-bottom: 0.3rem; letter-spacing: -0.3px; }
+    .form-card .form-subtitle { font-size: 0.875rem; color: var(--gray-400); margin-bottom: 2rem; }
+
+    .form-group { margin-bottom: 1.25rem; }
+    .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 1.25rem; margin-bottom: 1.25rem; }
+    label { display: block; font-size: 0.82rem; font-weight: 600; color: var(--gray-800); margin-bottom: 0.45rem; }
+    input[type="text"],
+    input[type="email"],
+    select,
+    textarea {
+      width: 100%;
+      padding: 11px 14px;
+      border: 1.5px solid var(--gray-200);
+      border-radius: 10px;
+      font-size: 0.9rem;
+      font-family: 'Inter', sans-serif;
+      color: var(--gray-800);
+      background: var(--white);
+      transition: border-color 0.2s, box-shadow 0.2s;
+      outline: none;
+      appearance: none;
+    }
+    input::placeholder, textarea::placeholder { color: var(--gray-400); }
+    input:focus, select:focus, textarea:focus {
+      border-color: var(--teal);
+      box-shadow: 0 0 0 3px rgba(43,191,191,0.12);
+    }
+    select {
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%2394a3b8' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='6 9 12 15 18 9'/%3E%3C/svg%3E");
+      background-repeat: no-repeat;
+      background-position: right 12px center;
+      padding-right: 36px;
+      cursor: pointer;
+    }
+    textarea { resize: vertical; min-height: 130px; line-height: 1.6; }
+
+    .btn-submit {
+      width: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 14px;
+      background: var(--teal);
+      color: var(--white);
+      border: none;
+      border-radius: 10px;
+      font-size: 0.975rem;
+      font-weight: 700;
+      font-family: 'Inter', sans-serif;
+      cursor: pointer;
+      transition: all 0.22s;
+      margin-top: 0.5rem;
+    }
+    .btn-submit:hover { background: var(--teal-dark); transform: translateY(-2px); box-shadow: 0 10px 28px rgba(43,191,191,0.35); }
+
+    /* Form success state */
+    .form-success {
+      display: none;
+      text-align: center;
+      padding: 2rem 1rem;
+    }
+    .form-success-icon { width: 64px; height: 64px; background: rgba(43,191,191,0.12); border-radius: 50%; display: flex; align-items: center; justify-content: center; margin: 0 auto 1.25rem; }
+    .form-success h4 { font-size: 1.1rem; font-weight: 800; color: var(--gray-900); margin-bottom: 0.5rem; }
+    .form-success p { font-size: 0.9rem; color: var(--gray-600); }
+
+    /* ── FAQ ── */
+    .faq-section { padding: 5.5rem 2rem; background: var(--gray-50); }
+    .faq-inner { max-width: 780px; margin: 0 auto; }
+    .faq-header { text-align: center; margin-bottom: 3rem; }
+    .section-tag { display: inline-block; color: var(--teal); font-size: 0.78rem; font-weight: 700; letter-spacing: 2.5px; text-transform: uppercase; margin-bottom: 0.75rem; }
+    .faq-header h2 { font-size: clamp(1.75rem, 3vw, 2.3rem); font-weight: 800; color: var(--gray-900); letter-spacing: -0.75px; }
+
+    .faq-list { display: flex; flex-direction: column; gap: 0.875rem; }
+    .faq-item {
+      background: var(--white);
+      border: 1.5px solid var(--gray-200);
+      border-radius: 14px;
+      overflow: hidden;
+      transition: border-color 0.2s, box-shadow 0.2s;
+    }
+    .faq-item.open { border-color: var(--teal); box-shadow: 0 4px 20px rgba(43,191,191,0.10); }
+
+    .faq-question {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+      padding: 1.25rem 1.5rem;
+      cursor: pointer;
+      user-select: none;
+      background: none;
+      border: none;
+      width: 100%;
+      text-align: left;
+    }
+    .faq-question:focus-visible { outline: 2px solid var(--teal); outline-offset: -2px; border-radius: 12px; }
+    .faq-question-text { font-size: 0.95rem; font-weight: 600; color: var(--gray-900); line-height: 1.45; }
+    .faq-item.open .faq-question-text { color: var(--teal); }
+
+    .faq-icon {
+      width: 28px; height: 28px;
+      background: var(--gray-100);
+      border-radius: 8px;
+      display: flex; align-items: center; justify-content: center;
+      flex-shrink: 0;
+      transition: background 0.2s, transform 0.3s;
+    }
+    .faq-item.open .faq-icon { background: var(--teal-light); transform: rotate(45deg); }
+    .faq-icon svg { transition: stroke 0.2s; }
+    .faq-item.open .faq-icon svg { stroke: var(--teal); }
+
+    .faq-answer {
+      max-height: 0;
+      overflow: hidden;
+      transition: max-height 0.35s ease, padding 0.25s;
+      padding: 0 1.5rem;
+    }
+    .faq-answer-inner {
+      padding-bottom: 1.25rem;
+      font-size: 0.9rem;
+      color: var(--gray-600);
+      line-height: 1.75;
+      border-top: 1px solid var(--gray-100);
+      padding-top: 1rem;
+    }
+
+    /* ── FOOTER ── */
+    footer { background: var(--orange); border-top: 1px solid rgba(255,255,255,0.18); }
+    .footer-main { max-width: 1100px; margin: 0 auto; padding: 3.5rem 2rem 2.5rem; display: grid; grid-template-columns: 1.2fr 1fr; gap: 4rem; }
+    .footer-logo-text { font-size: 1.8rem; font-weight: 900; color: var(--white); letter-spacing: -1px; margin-bottom: 0.5rem; }
+    .footer-tagline { color: rgba(255,255,255,0.75); font-size: 0.9rem; margin-bottom: 1.5rem; }
+    .social-icons { display: flex; gap: 0.75rem; }
+    .social-icon { width: 40px; height: 40px; background: rgba(255,255,255,0.18); border-radius: 10px; display: flex; align-items: center; justify-content: center; text-decoration: none; transition: background 0.2s, transform 0.2s; }
+    .social-icon:hover { background: rgba(255,255,255,0.32); transform: translateY(-2px); }
+    .footer-links-col h4 { font-size: 0.85rem; font-weight: 700; color: var(--white); letter-spacing: 1.5px; text-transform: uppercase; margin-bottom: 1.25rem; }
+    .footer-links-col ul { list-style: none; display: grid; grid-template-columns: 1fr 1fr; gap: 0.6rem 1.5rem; }
+    .footer-links-col a { color: rgba(255,255,255,0.80); text-decoration: none; font-size: 0.875rem; transition: color 0.2s; }
+    .footer-links-col a:hover { color: var(--white); }
+    .footer-bottom { border-top: 1px solid rgba(255,255,255,0.18); padding: 1.25rem 2rem; text-align: center; font-size: 0.82rem; color: rgba(255,255,255,0.6); }
+
+    /* ── RESPONSIVE ── */
+    @media (max-width: 768px) {
+      .nav-links { display: none; position: fixed; top: 70px; left: 0; right: 0; background: var(--white); flex-direction: column; align-items: stretch; padding: 1rem 1.5rem 1.5rem; gap: 0; box-shadow: 0 16px 32px rgba(0,0,0,0.12); border-top: 1px solid var(--gray-200); }
+      .nav-links.open { display: flex; }
+      .nav-links a { padding: 12px 8px; border-radius: 8px; font-size: 1rem; }
+      .hamburger { display: flex; }
+      .contact-inner { grid-template-columns: 1fr; gap: 3rem; }
+      .form-row { grid-template-columns: 1fr; gap: 0; }
+      .form-row .form-group { margin-bottom: 1.25rem; }
+      .footer-main { grid-template-columns: 1fr; gap: 2.5rem; padding: 2.5rem 1.5rem 2rem; }
+      .footer-links-col ul { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ── NAVBAR ── -->
+  <nav id="navbar">
+    <a href="index.html" class="logo"><span class="logo-text">LABIT<em>&amp;E</em></span></a>
+    <button class="hamburger" id="hamburger" aria-label="Abrir menu" aria-expanded="false">
+      <span></span><span></span><span></span>
+    </button>
+    <ul class="nav-links" id="nav-links">
+      <li><a href="index.html">Início</a></li>
+      <li><a href="quem-somos.html">Quem Somos</a></li>
+      <li><a href="projetos.html">Projetos</a></li>
+      <li><a href="iniciativas.html">Iniciativas</a></li>
+      <li><a href="como-contribuir.html">Como Contribuir</a></li>
+      <li><a href="parceiros.html">Parceiros</a></li>
+      <li><a href="contactos.html" class="active">Contactos</a></li>
+    </ul>
+  </nav>
+
+  <!-- ── PAGE HERO ── -->
+  <section class="page-hero">
+    <img class="page-hero-img" src="https://images.unsplash.com/photo-1516321318423-f06f85e504b3?w=1600&q=80" alt="Contactos LABIT&E" />
+    <div class="page-hero-overlay"></div>
+    <div class="page-hero-content">
+      <div class="breadcrumb">
+        <a href="index.html">Início</a>
+        <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="m9 18 6-6-6-6"/></svg>
+        <span>Contactos</span>
+      </div>
+      <h1>Contactos</h1>
+      <p>Estamos disponíveis para responder a todas as suas questões.</p>
+    </div>
+  </section>
+
+  <!-- ── CONTACT INFO + FORM ── -->
+  <section class="contact-section">
+    <div class="contact-inner">
+
+      <!-- Left: info + map -->
+      <div class="contact-info-col">
+        <span class="col-tag">Fale Connosco</span>
+        <h2 class="col-title">Como nos pode encontrar</h2>
+
+        <div class="contact-items">
+          <div class="contact-item">
+            <div class="contact-item-icon">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#2BBFBF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+            </div>
+            <div class="contact-item-text">
+              <p>Email</p>
+              <a href="mailto:geral@labite.pt">geral@labite.pt</a>
+            </div>
+          </div>
+
+          <div class="contact-item">
+            <div class="contact-item-icon">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#2BBFBF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07A19.5 19.5 0 0 1 4.69 13.5a19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 3.61 2h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L7.91 9.91a16 16 0 0 0 6.16 6.16l.97-.97a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+            </div>
+            <div class="contact-item-text">
+              <p>Telefone</p>
+              <a href="tel:+351000000000">+351 000 000 000</a>
+            </div>
+          </div>
+
+          <div class="contact-item">
+            <div class="contact-item-icon">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#2BBFBF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+            </div>
+            <div class="contact-item-text">
+              <p>Morada</p>
+              <span>Lisboa, Portugal</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Map placeholder -->
+        <div class="map-placeholder">
+          <svg width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="#94a3b8" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><polygon points="3 6 9 3 15 6 21 3 21 18 15 21 9 18 3 21"/><line x1="9" y1="3" x2="9" y2="18"/><line x1="15" y1="6" x2="15" y2="21"/></svg>
+          <p>Mapa em breve</p>
+        </div>
+      </div>
+
+      <!-- Right: form -->
+      <div class="contact-form-col">
+        <div class="form-card">
+          <h3>Envie-nos uma mensagem</h3>
+          <p class="form-subtitle">Responderemos no prazo de 2 dias úteis.</p>
+
+          <form id="contact-form" novalidate>
+            <div class="form-row">
+              <div class="form-group">
+                <label for="nome">Nome completo <span style="color:var(--teal)">*</span></label>
+                <input type="text" id="nome" name="nome" placeholder="O seu nome" required />
+              </div>
+              <div class="form-group">
+                <label for="email">Email <span style="color:var(--teal)">*</span></label>
+                <input type="email" id="email" name="email" placeholder="o.seu@email.com" required />
+              </div>
+            </div>
+
+            <div class="form-group">
+              <label for="assunto">Assunto <span style="color:var(--teal)">*</span></label>
+              <select id="assunto" name="assunto" required>
+                <option value="" disabled selected>Selecione um assunto</option>
+                <option value="voluntariado">Voluntariado</option>
+                <option value="parceria">Parceria</option>
+                <option value="padrinho">Padrinho de Projeto</option>
+                <option value="embaixador">Embaixador</option>
+                <option value="outro">Outro</option>
+              </select>
+            </div>
+
+            <div class="form-group">
+              <label for="mensagem">Mensagem <span style="color:var(--teal)">*</span></label>
+              <textarea id="mensagem" name="mensagem" placeholder="Escreva a sua mensagem aqui..." required></textarea>
+            </div>
+
+            <button type="submit" class="btn-submit">
+              Enviar Mensagem
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="22" y1="2" x2="11" y2="13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/></svg>
+            </button>
+          </form>
+
+          <!-- Success state -->
+          <div class="form-success" id="form-success">
+            <div class="form-success-icon">
+              <svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="#2BBFBF" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+            </div>
+            <h4>Mensagem enviada!</h4>
+            <p>Obrigado pelo contacto. Responderemos em breve.</p>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ── FAQ ── -->
+  <section class="faq-section">
+    <div class="faq-inner">
+      <div class="faq-header">
+        <span class="section-tag">FAQ</span>
+        <h2>Perguntas Frequentes</h2>
+      </div>
+
+      <div class="faq-list" id="faq-list">
+
+        <div class="faq-item">
+          <button class="faq-question" aria-expanded="false">
+            <span class="faq-question-text">O que é que a LABIT&amp;E espera dos seus voluntários?</span>
+            <span class="faq-icon"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#475569" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg></span>
+          </button>
+          <div class="faq-answer">
+            <div class="faq-answer-inner">Procuramos voluntários comprometidos, responsáveis e com vontade de contribuir. Valorizamos espírito de equipa, iniciativa e alinhamento com os nossos valores.</div>
+          </div>
+        </div>
+
+        <div class="faq-item">
+          <button class="faq-question" aria-expanded="false">
+            <span class="faq-question-text">Já faço voluntariado. Como posso integrar a LABIT&amp;E?</span>
+            <span class="faq-icon"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#475569" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg></span>
+          </button>
+          <div class="faq-answer">
+            <div class="faq-answer-inner">Após o contacto inicial, avaliamos interesses, disponibilidade e competências para integrar cada voluntário na área mais adequada.</div>
+          </div>
+        </div>
+
+        <div class="faq-item">
+          <button class="faq-question" aria-expanded="false">
+            <span class="faq-question-text">O que é que a LABIT&amp;E oferece aos seus voluntários?</span>
+            <span class="faq-icon"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#475569" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg></span>
+          </button>
+          <div class="faq-answer">
+            <div class="faq-answer-inner">Uma experiência enriquecedora, oportunidades de aprendizagem, desenvolvimento de competências e integração numa comunidade com propósito.</div>
+          </div>
+        </div>
+
+        <div class="faq-item">
+          <button class="faq-question" aria-expanded="false">
+            <span class="faq-question-text">Em que áreas posso fazer voluntariado?</span>
+            <span class="faq-icon"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#475569" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg></span>
+          </button>
+          <div class="faq-answer">
+            <div class="faq-answer-inner">Mentoria de jovens, envelhecimento ativo, digitalização do setor social, cultura do mar, artes e inclusão, sustentabilidade ambiental, comunicação e marketing.</div>
+          </div>
+        </div>
+
+        <div class="faq-item">
+          <button class="faq-question" aria-expanded="false">
+            <span class="faq-question-text">Como posso candidatar-me a voluntário?</span>
+            <span class="faq-icon"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#475569" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg></span>
+          </button>
+          <div class="faq-answer">
+            <div class="faq-answer-inner">Preenche o formulário disponível nesta página ou entra em contacto connosco diretamente. Entraremos em contacto para uma breve conversa de alinhamento.</div>
+          </div>
+        </div>
+
+        <div class="faq-item">
+          <button class="faq-question" aria-expanded="false">
+            <span class="faq-question-text">Os voluntários têm de ser formados em tecnologias?</span>
+            <span class="faq-icon"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#475569" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg></span>
+          </button>
+          <div class="faq-answer">
+            <div class="faq-answer-inner">Não. Existem diversas funções que valorizam competências humanas, organizacionais e criativas, sem necessidade de formação técnica específica.</div>
+          </div>
+        </div>
+
+        <div class="faq-item">
+          <button class="faq-question" aria-expanded="false">
+            <span class="faq-question-text">O voluntariado é presencial ou à distância?</span>
+            <span class="faq-icon"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#475569" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg></span>
+          </button>
+          <div class="faq-answer">
+            <div class="faq-answer-inner">Depende do projeto. Algumas iniciativas exigem presença física, outras podem ser desenvolvidas remotamente ou em modelo híbrido.</div>
+          </div>
+        </div>
+
+        <div class="faq-item">
+          <button class="faq-question" aria-expanded="false">
+            <span class="faq-question-text">Existe um compromisso mínimo de tempo?</span>
+            <span class="faq-icon"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#475569" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg></span>
+          </button>
+          <div class="faq-answer">
+            <div class="faq-answer-inner">Varia conforme a função. Existem oportunidades pontuais e funções continuadas. Procuramos adaptar o envolvimento à disponibilidade de cada voluntário.</div>
+          </div>
+        </div>
+
+        <div class="faq-item">
+          <button class="faq-question" aria-expanded="false">
+            <span class="faq-question-text">A participação é remunerada?</span>
+            <span class="faq-icon"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#475569" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg></span>
+          </button>
+          <div class="faq-answer">
+            <div class="faq-answer-inner">Não. O voluntariado é uma atividade não remunerada, baseada no compromisso social e no desejo de contribuir para o bem comum.</div>
+          </div>
+        </div>
+
+        <div class="faq-item">
+          <button class="faq-question" aria-expanded="false">
+            <span class="faq-question-text">Posso propor uma nova iniciativa?</span>
+            <span class="faq-icon"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#475569" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg></span>
+          </button>
+          <div class="faq-answer">
+            <div class="faq-answer-inner">Sim. Estamos abertos a propostas alinhadas com a nossa missão e valores. Usa o formulário acima para nos apresentar a tua ideia.</div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ── FOOTER ── -->
+  <footer>
+    <div class="footer-main">
+      <div>
+        <div class="footer-logo-text">LABIT&amp;E</div>
+        <p class="footer-tagline">Tech for a Better Future</p>
+        <div class="social-icons">
+          <a href="#" class="social-icon" aria-label="Facebook"><svg width="20" height="20" viewBox="0 0 24 24" fill="white"><path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"/></svg></a>
+          <a href="#" class="social-icon" aria-label="Instagram"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="2" width="20" height="20" rx="5" ry="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/></svg></a>
+        </div>
+      </div>
+      <div class="footer-links-col">
+        <h4>Links Úteis</h4>
+        <ul>
+          <li><a href="contactos.html">Contactos</a></li>
+          <li><a href="#">Maps</a></li>
+          <li><a href="#">FAQ</a></li>
+          <li><a href="#">Política de Privacidade</a></li>
+          <li><a href="#">Política de Cookies</a></li>
+          <li><a href="#">Termos e Condições</a></li>
+          <li><a href="#">Livro de Reclamações</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom"><p>© 2025 LABIT&amp;E — Associação para o Impacto Social. Todos os direitos reservados.</p></div>
+  </footer>
+
+  <script>
+    // ── FAQ accordion ─────────────────────────────────────────────
+    document.querySelectorAll('.faq-question').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const item   = btn.closest('.faq-item');
+        const answer = item.querySelector('.faq-answer');
+        const isOpen = item.classList.contains('open');
+
+        // Close all
+        document.querySelectorAll('.faq-item').forEach(i => {
+          i.classList.remove('open');
+          i.querySelector('.faq-answer').style.maxHeight = '0';
+          i.querySelector('.faq-question').setAttribute('aria-expanded', 'false');
+        });
+
+        // Open clicked if it was closed
+        if (!isOpen) {
+          item.classList.add('open');
+          answer.style.maxHeight = answer.scrollHeight + 'px';
+          btn.setAttribute('aria-expanded', 'true');
+        }
+      });
+    });
+
+    // ── Contact form submit ───────────────────────────────────────
+    document.getElementById('contact-form').addEventListener('submit', e => {
+      e.preventDefault();
+      const form    = e.target;
+      const success = document.getElementById('form-success');
+      // Basic validation
+      const fields = form.querySelectorAll('[required]');
+      let valid = true;
+      fields.forEach(f => {
+        f.style.borderColor = '';
+        if (!f.value.trim()) { f.style.borderColor = '#f87171'; valid = false; }
+      });
+      if (!valid) return;
+      // Show success
+      form.style.display = 'none';
+      success.style.display = 'block';
+    });
+
+    // ── Nav ───────────────────────────────────────────────────────
+    const BUILT_PAGES = ['index.html','quem-somos.html','projetos.html','carreiras-tecnologicas.html','recomputar.html','crearte.html','labitevozes.html','mar-a-dentro.html','iniciativas.html','como-contribuir.html','parceiros.html','contactos.html'];
+    function closeMenu() { navLinks.classList.remove('open'); hamburger.classList.remove('open'); hamburger.setAttribute('aria-expanded','false'); }
+    function showToast(msg) {
+      let t = document.getElementById('nav-toast');
+      if (!t) { t = document.createElement('div'); t.id = 'nav-toast'; t.style.cssText = 'position:fixed;bottom:2rem;left:50%;transform:translateX(-50%);background:#1e293b;color:#fff;padding:12px 24px;border-radius:10px;font-size:0.9rem;font-weight:500;z-index:9999;box-shadow:0 8px 24px rgba(0,0,0,0.2);transition:opacity 0.3s'; document.body.appendChild(t); }
+      t.textContent = msg; t.style.opacity = '1'; clearTimeout(t._timer); t._timer = setTimeout(() => { t.style.opacity = '0'; }, 2500);
+    }
+    const hamburger = document.getElementById('hamburger');
+    const navLinks  = document.getElementById('nav-links');
+    hamburger.addEventListener('click', () => { const o = navLinks.classList.toggle('open'); hamburger.classList.toggle('open', o); hamburger.setAttribute('aria-expanded', o); });
+    document.addEventListener('click', e => { if (!hamburger.contains(e.target) && !navLinks.contains(e.target)) closeMenu(); });
+    navLinks.querySelectorAll('a').forEach(link => {
+      link.addEventListener('click', e => {
+        closeMenu();
+        const href = link.getAttribute('href');
+        if (href && !href.startsWith('#')) { const f = href.split('/').pop(); if (!BUILT_PAGES.includes(f)) { e.preventDefault(); showToast('Página em construção — em breve disponível'); } }
+      });
+    });
+    const navbar = document.getElementById('navbar');
+    window.addEventListener('scroll', () => { navbar.style.boxShadow = window.scrollY > 10 ? '0 2px 12px rgba(0,0,0,0.10)' : '0 1px 0 #e2e8f0'; });
+  </script>
+</body>
+</html>
