@@ -1,0 +1,229 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Política de Cookies, LABIT&amp;E</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    :root {
+      --teal: #2BBFBF; --teal-dark: #1fa8a8; --teal-light: rgba(43,191,191,0.10);
+      --orange: #F4803A; --orange-dark: #d96a28;
+      --white: #ffffff; --gray-50: #f8fafc; --gray-100: #f1f5f9;
+      --gray-200: #e2e8f0; --gray-400: #94a3b8;
+      --gray-600: #475569; --gray-800: #1e293b; --gray-900: #0f172a;
+    }
+    html { scroll-behavior: smooth; }
+    body { font-family: 'Inter', sans-serif; color: var(--gray-800); line-height: 1.6; background: var(--white); }
+    #cookie-banner { display: none; position: fixed; bottom: 0; left: 0; right: 0; z-index: 10000; background: var(--gray-900); color: var(--white); padding: 1.1rem 2rem; align-items: center; justify-content: space-between; gap: 1.5rem; flex-wrap: wrap; box-shadow: 0 -4px 24px rgba(0,0,0,0.18); }
+    #cookie-banner p { font-size: 0.88rem; color: rgba(255,255,255,0.85); margin: 0; flex: 1; min-width: 220px; }
+    #cookie-banner p a { color: var(--teal); text-decoration: underline; }
+    .cookie-actions { display: flex; gap: 0.75rem; flex-shrink: 0; }
+    .cookie-btn { padding: 8px 20px; border-radius: 8px; font-size: 0.85rem; font-weight: 600; cursor: pointer; border: none; transition: all 0.2s; }
+    .cookie-btn-accept { background: var(--teal); color: var(--white); }
+    .cookie-btn-accept:hover { background: var(--teal-dark); }
+    .cookie-btn-reject { background: transparent; color: rgba(255,255,255,0.7); border: 1px solid rgba(255,255,255,0.25); }
+    .cookie-btn-reject:hover { background: rgba(255,255,255,0.08); color: var(--white); }
+    .cookie-btn-custom { background: transparent; color: rgba(255,255,255,0.7); border: 1px solid rgba(255,255,255,0.25); }
+    .cookie-btn-custom:hover { background: rgba(255,255,255,0.08); color: var(--white); }
+    nav { position: fixed; top: 0; left: 0; right: 0; z-index: 999; height: 90px; background: rgba(255,255,255,0.97); backdrop-filter: blur(8px); box-shadow: 0 1px 0 var(--gray-200); display: flex; align-items: center; justify-content: space-between; padding: 0 2rem; }
+    .logo { text-decoration: none; display: flex; align-items: center; }
+    .nav-links { list-style: none; display: flex; align-items: center; gap: 0.25rem; }
+    .nav-links a { text-decoration: none; color: var(--gray-600); font-size: 0.875rem; font-weight: 500; padding: 6px 12px; border-radius: 6px; transition: color 0.2s, background 0.2s; white-space: nowrap; }
+    .nav-links a:hover { color: var(--teal); background: var(--teal-light); }
+    .nav-links a:visited { color: var(--gray-600); }
+    .nav-links a.active { color: var(--teal); font-weight: 600; background: var(--teal-light); }
+    .nav-links a:focus-visible { outline: 2px solid var(--teal); outline-offset: 2px; border-radius: 6px; }
+    .hamburger { display: none; flex-direction: column; justify-content: center; gap: 5px; background: none; border: none; cursor: pointer; padding: 6px; border-radius: 6px; }
+    .hamburger span { display: block; width: 22px; height: 2px; background: var(--gray-800); border-radius: 2px; transition: all 0.3s; }
+    .hamburger.open span:nth-child(1) { transform: translateY(7px) rotate(45deg); }
+    .hamburger.open span:nth-child(2) { opacity: 0; }
+    .hamburger.open span:nth-child(3) { transform: translateY(-7px) rotate(-45deg); }
+    .page-hero { background: var(--gray-900); padding: 8rem 2rem 5rem; text-align: center; }
+    .breadcrumb { display: inline-flex; align-items: center; gap: 8px; color: rgba(255,255,255,0.5); font-size: 0.82rem; font-weight: 500; margin-bottom: 1.5rem; }
+    .breadcrumb a { color: rgba(255,255,255,0.5); text-decoration: none; }
+    .breadcrumb a:hover { color: var(--white); }
+    .page-hero h1 { font-size: clamp(2.2rem, 5vw, 3.4rem); font-weight: 900; color: var(--white); letter-spacing: -1.5px; line-height: 1.1; margin-bottom: 1rem; }
+    .page-hero p { color: rgba(255,255,255,0.65); font-size: 1.05rem; max-width: 520px; margin: 0 auto; }
+    .policy-main { padding: 5rem 2rem; background: var(--gray-50); }
+    .policy-inner { max-width: 780px; margin: 0 auto; }
+    .policy-updated { font-size: 0.82rem; color: var(--gray-400); margin-bottom: 3rem; }
+    .policy-section { background: var(--white); border: 1.5px solid var(--gray-200); border-radius: 14px; padding: 2rem 2rem; margin-bottom: 1.25rem; }
+    .policy-section h2 { font-size: 1rem; font-weight: 700; color: var(--gray-900); margin-bottom: 0.875rem; display: flex; align-items: center; gap: 0.75rem; }
+    .policy-section h2 .section-num { display: inline-flex; align-items: center; justify-content: center; width: 26px; height: 26px; background: var(--teal-light); border-radius: 7px; font-size: 0.78rem; font-weight: 700; color: var(--teal); flex-shrink: 0; }
+    .policy-section p { font-size: 0.9rem; color: var(--gray-600); line-height: 1.75; margin-bottom: 0.75rem; }
+    .policy-section p:last-child { margin-bottom: 0; }
+    .policy-section ul { list-style: none; padding: 0; margin: 0.5rem 0 0.75rem; }
+    .policy-section ul li { font-size: 0.9rem; color: var(--gray-600); line-height: 1.7; padding-left: 1.25rem; position: relative; margin-bottom: 0.3rem; }
+    .policy-section ul li::before { content: ''; position: absolute; left: 0; top: 0.62em; width: 6px; height: 6px; background: var(--teal); border-radius: 50%; }
+    .cookie-table { width: 100%; border-collapse: collapse; margin: 0.75rem 0; font-size: 0.875rem; }
+    .cookie-table th { background: var(--gray-100); color: var(--gray-800); font-weight: 600; text-align: left; padding: 0.625rem 0.875rem; border: 1px solid var(--gray-200); }
+    .cookie-table td { color: var(--gray-600); padding: 0.625rem 0.875rem; border: 1px solid var(--gray-200); vertical-align: top; line-height: 1.5; }
+    .cookie-table tr:nth-child(even) td { background: var(--gray-50); }
+    .policy-cta { background: var(--teal); padding: 4rem 2rem; text-align: center; }
+    .policy-cta h2 { font-size: clamp(1.4rem, 3vw, 2rem); font-weight: 800; color: var(--white); letter-spacing: -0.5px; margin-bottom: 0.75rem; }
+    .policy-cta p { color: rgba(255,255,255,0.85); font-size: 0.95rem; margin-bottom: 1.75rem; max-width: 440px; margin-left: auto; margin-right: auto; }
+    .btn-white { display: inline-flex; align-items: center; gap: 8px; padding: 14px 30px; background: var(--white); color: var(--teal); border-radius: 10px; font-size: 0.95rem; font-weight: 700; text-decoration: none; transition: all 0.22s; }
+    .btn-white:hover { background: rgba(255,255,255,0.92); transform: translateY(-2px); box-shadow: 0 10px 28px rgba(0,0,0,0.18); }
+    footer { background: var(--orange); border-top: 1px solid rgba(255,255,255,0.18); }
+    .footer-main { max-width: 1100px; margin: 0 auto; padding: 3.5rem 2rem 2.5rem; display: grid; grid-template-columns: 1.2fr 1fr; gap: 4rem; }
+    .footer-logo-img { height: 40px; width: auto; display: block; margin-bottom: 0.5rem; }
+    .footer-tagline { color: rgba(255,255,255,0.75); font-size: 0.9rem; margin-bottom: 1.5rem; }
+    .social-icons { display: flex; gap: 0.75rem; }
+    .social-icon { width: 40px; height: 40px; background: rgba(255,255,255,0.18); border-radius: 10px; display: flex; align-items: center; justify-content: center; text-decoration: none; transition: background 0.2s, transform 0.2s; }
+    .social-icon:hover { background: rgba(255,255,255,0.32); transform: translateY(-2px); }
+    .footer-links-col ul { list-style: none; display: grid; grid-template-columns: 1fr 1fr; gap: 0.6rem 1.5rem; }
+    .footer-links-col a { color: rgba(255,255,255,0.80); text-decoration: none; font-size: 0.875rem; transition: color 0.2s; }
+    .footer-links-col a:hover { color: var(--white); }
+    .footer-bottom { border-top: 1px solid rgba(255,255,255,0.18); padding: 1.25rem 2rem; text-align: center; font-size: 0.82rem; color: rgba(255,255,255,0.6); }
+    @media (max-width: 768px) {
+      .nav-links { display: none; position: fixed; top: 70px; left: 0; right: 0; background: var(--white); flex-direction: column; align-items: stretch; padding: 1rem 1.5rem 1.5rem; gap: 0; box-shadow: 0 16px 32px rgba(0,0,0,0.12); border-top: 1px solid var(--gray-200); }
+      .nav-links.open { display: flex; }
+      .nav-links a { padding: 12px 8px; border-radius: 8px; font-size: 1rem; }
+      .hamburger { display: flex; }
+      .footer-main { grid-template-columns: 1fr; gap: 2.5rem; padding: 2.5rem 1.5rem 2rem; }
+      .footer-links-col ul { grid-template-columns: 1fr; }
+      .cookie-table { font-size: 0.8rem; }
+      .cookie-table th, .cookie-table td { padding: 0.5rem; }
+    }
+  </style>
+</head>
+<body>
+  <div id="cookie-banner">
+    <p>Utilizamos cookies para melhorar a sua experiência. Ao continuar, aceita a nossa <a href="politica-de-cookies.html">Política de Cookies</a>.</p>
+    <div class="cookie-actions">
+      <button class="cookie-btn cookie-btn-custom" onclick="setCookieConsent('custom')">Personalizar</button>
+      <button class="cookie-btn cookie-btn-accept" onclick="setCookieConsent('accepted')">Aceitar</button>
+      <button class="cookie-btn cookie-btn-reject" onclick="setCookieConsent('rejected')">Rejeitar</button>
+    </div>
+  </div>
+
+  <nav id="navbar">
+    <a href="index.html" class="logo"><img src="img/Logotipos Parcerias %26 Apoios_LABIT%26E/1.png" alt="LABIT&E" style="height: 90px; width: auto; margin-left: -40px;" /></a>
+    <button class="hamburger" id="hamburger" aria-label="Abrir menu" aria-expanded="false"><span></span><span></span><span></span></button>
+    <ul class="nav-links" id="nav-links">
+      <li><a href="index.html">Início</a></li>
+      <li><a href="quem-somos.html">Quem Somos</a></li>
+      <li><a href="projetos.html">Projetos</a></li>
+      <li><a href="como-contribuir.html">Como Contribuir</a></li>
+      <li><a href="parceiros.html">Parceiros</a></li>
+      <li><a href="contactos.html">Contactos</a></li>
+    </ul>
+  </nav>
+
+  <div class="page-hero">
+    <div class="breadcrumb">
+      <a href="index.html">Início</a>
+      <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="m9 18 6-6-6-6"/></svg>
+      <span>Política de Cookies</span>
+    </div>
+    <h1>Política de Cookies</h1>
+    <p>Informação sobre como e porquê utilizamos cookies no nosso website.</p>
+  </div>
+
+  <section class="policy-main">
+    <div class="policy-inner">
+
+      <p class="policy-updated">Última atualização: maio de 2025</p>
+
+      <div class="policy-section">
+        <h2><span class="section-num">1</span> O que são cookies</h2>
+        <p>Os cookies são pequenos ficheiros de texto armazenados no dispositivo do utilizador (computador, smartphone ou tablet) quando visita um website. Estes permitem melhorar a experiência de navegação e garantir o correto funcionamento do site.</p>
+      </div>
+
+      <div class="policy-section">
+        <h2><span class="section-num">2</span> Para que servem os cookies</h2>
+        <p>A LABIT&amp;E utiliza cookies para:</p>
+        <ul>
+          <li>Assegurar o funcionamento técnico do website</li>
+          <li>Melhorar a experiência de navegação</li>
+          <li>Analisar a utilização do site (quando aplicável)</li>
+          <li>Apoiar a melhoria contínua dos conteúdos e serviços</li>
+        </ul>
+      </div>
+
+      <div class="policy-section">
+        <h2><span class="section-num">3</span> Tipos de cookies utilizados</h2>
+        <p><strong>Cookies estritamente necessários</strong><br>Essenciais para o funcionamento do website. Não requerem consentimento.</p>
+        <p><strong>Cookies analíticos</strong><br>Permitem analisar a forma como o website é utilizado, ajudando a melhorar o seu desempenho. Apenas utilizados com consentimento do utilizador.</p>
+        <p><strong>Cookies de terceiros</strong><br>Podem ser utilizados por serviços externos (ex: vídeos, redes sociais). Dependem das políticas dessas entidades.</p>
+      </div>
+
+      <div class="policy-section">
+        <h2><span class="section-num">4</span> Consentimento</h2>
+        <p>Ao aceder ao website, o utilizador poderá aceitar ou rejeitar a utilização de cookies não essenciais, através do banner apresentado.</p>
+      </div>
+
+      <div class="policy-section">
+        <h2><span class="section-num">5</span> Gestão de cookies</h2>
+        <p>O utilizador pode, a qualquer momento, alterar as suas preferências ou eliminar cookies através das definições do seu navegador.</p>
+        <ul>
+          <li><strong>Google Chrome:</strong> Definições &gt; Privacidade e segurança &gt; Cookies e outros dados do site</li>
+          <li><strong>Mozilla Firefox:</strong> Preferências &gt; Privacidade e Segurança &gt; Cookies e Dados de Sites</li>
+          <li><strong>Safari:</strong> Preferências &gt; Privacidade &gt; Gerir Dados do Website</li>
+          <li><strong>Microsoft Edge:</strong> Definições &gt; Privacidade, pesquisa e serviços &gt; Cookies e permissões do site</li>
+        </ul>
+      </div>
+
+      <div class="policy-section">
+        <h2><span class="section-num">6</span> Dados pessoais</h2>
+        <p>Alguns cookies podem implicar o tratamento de dados pessoais, como o endereço IP. Nestes casos, aplica-se o disposto no RGPD.</p>
+      </div>
+
+      <div class="policy-section">
+        <h2><span class="section-num">7</span> Atualizações</h2>
+        <p>A presente Política de Cookies pode ser atualizada a qualquer momento. Recomendamos a consulta periódica desta página.</p>
+      </div>
+
+      <div class="policy-section">
+        <h2><span class="section-num">8</span> Contacto</h2>
+        <p>Para qualquer questão relacionada com cookies, contacte-nos através de <a href="mailto:geral@labite.org" style="color:var(--teal)">geral@labite.org</a>.</p>
+      </div>
+
+    </div>
+  </section>
+
+  <section class="policy-cta">
+    <h2>Tem alguma dúvida?</h2>
+    <p>Estamos disponíveis para esclarecer qualquer questão sobre a nossa política de cookies.</p>
+    <a href="contactos.html" class="btn-white">Contacte-nos <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></a>
+  </section>
+
+  <footer>
+    <div class="footer-main">
+      <div>
+        <img src="img/Logotipos Parcerias %26 Apoios_LABIT%26E/3.png" alt="LABIT&E" class="footer-logo-img" />
+        <p class="footer-tagline">Tech for a Better Future</p>
+        <div class="social-icons">
+          <a href="https://www.facebook.com/people/Labite/61576694665163/" target="_blank" rel="noopener" class="social-icon" aria-label="Facebook"><svg width="20" height="20" viewBox="0 0 24 24" fill="white"><path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"/></svg></a>
+          <a href="https://www.instagram.com/labite.betterfuture/" target="_blank" rel="noopener" class="social-icon" aria-label="Instagram"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="2" width="20" height="20" rx="5" ry="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/></svg></a>
+          <a href="https://www.linkedin.com/company/associa%C3%A7%C3%A3o-labite/?originalSubdomain=pt" target="_blank" rel="noopener" class="social-icon" aria-label="LinkedIn"><svg width="20" height="20" viewBox="0 0 24 24" fill="white"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"/><rect x="2" y="9" width="4" height="12"/><circle cx="4" cy="4" r="2"/></svg></a>
+        </div>
+      </div>
+      <div class="footer-links-col">
+        <ul>
+          <li><a href="faq.html">FAQ</a></li>
+          <li><a href="politica-de-privacidade.html">Política de Privacidade</a></li>
+          <li><a href="politica-de-cookies.html">Política de Cookies</a></li>
+          <li><a href="https://www.linkedin.com/company/associa%C3%A7%C3%A3o-labite/?originalSubdomain=pt" target="_blank" rel="noopener">LinkedIn</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom"><p>© 2025 LABIT&amp;E — Associação para o Impacto Social. Todos os direitos reservados.</p></div>
+  </footer>
+
+  <script>
+    (function(){ const key='cookie_consent'; function setCookieConsent(val){localStorage.setItem(key,val);document.getElementById('cookie-banner').style.display='none';} window.setCookieConsent=setCookieConsent; if(!localStorage.getItem(key)){document.getElementById('cookie-banner').style.display='flex';} })();
+    const BUILT_PAGES = ['index.html','quem-somos.html','projetos.html','carreiras-tecnologicas.html','recomputar.html','crearte.html','labitevozes.html','mar-a-dentro.html','como-contribuir.html','parceiros.html','contactos.html','faq.html','politica-de-cookies.html','politica-de-privacidade.html'];
+    function closeMenu() { navLinks.classList.remove('open'); hamburger.classList.remove('open'); hamburger.setAttribute('aria-expanded','false'); }
+    function showToast(msg) { let t = document.getElementById('nav-toast'); if (!t) { t = document.createElement('div'); t.id = 'nav-toast'; t.style.cssText = 'position:fixed;bottom:2rem;left:50%;transform:translateX(-50%);background:#1e293b;color:#fff;padding:12px 24px;border-radius:10px;font-size:0.9rem;font-weight:500;z-index:9999;box-shadow:0 8px 24px rgba(0,0,0,0.2);transition:opacity 0.3s'; document.body.appendChild(t); } t.textContent = msg; t.style.opacity = '1'; clearTimeout(t._timer); t._timer = setTimeout(() => { t.style.opacity = '0'; }, 2500); }
+    const hamburger = document.getElementById('hamburger'), navLinks = document.getElementById('nav-links');
+    hamburger.addEventListener('click', () => { const o = navLinks.classList.toggle('open'); hamburger.classList.toggle('open', o); hamburger.setAttribute('aria-expanded', o); });
+    document.addEventListener('click', e => { if (!hamburger.contains(e.target) && !navLinks.contains(e.target)) closeMenu(); });
+    navLinks.querySelectorAll('a').forEach(link => { link.addEventListener('click', e => { closeMenu(); const href = link.getAttribute('href'); if (href && !href.startsWith('#')) { const f = href.split('/').pop(); if (!BUILT_PAGES.includes(f)) { e.preventDefault(); showToast('Página em construção, em breve disponível'); } } }); });
+    const navbar = document.getElementById('navbar');
+    window.addEventListener('scroll', () => { navbar.style.boxShadow = window.scrollY > 10 ? '0 2px 12px rgba(0,0,0,0.10)' : '0 1px 0 #e2e8f0'; });
+  </script>
+</body>
+</html>

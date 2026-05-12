@@ -33,14 +33,12 @@
       background: var(--white);
     }
 
-    /* ─────────────────────────────────────────
-       NAVBAR
-    ───────────────────────────────────────── */
+    /* NAVBAR */
     nav {
       position: fixed;
       top: 0; left: 0; right: 0;
       z-index: 999;
-      height: 70px;
+      height: 90px;
       background: rgba(255,255,255,0.97);
       backdrop-filter: blur(8px);
       box-shadow: 0 1px 0 var(--gray-200);
@@ -48,23 +46,22 @@
       align-items: center;
       justify-content: space-between;
       padding: 0 2rem;
+      box-sizing: border-box;
     }
 
     .logo {
       text-decoration: none;
       display: flex;
       align-items: center;
-      gap: 4px;
+      height: 100%;
+      padding: 15px 0 15px 0;
     }
-    .logo-text {
-      font-size: 1.55rem;
-      font-weight: 900;
-      letter-spacing: -1px;
-      color: var(--teal);
-    }
-    .logo-text em {
-      font-style: normal;
-      color: var(--orange);
+
+    .logo img {
+      height: 100%;
+      width: auto;
+      display: block;
+      margin-left: 0;
     }
 
     .nav-links {
@@ -75,7 +72,7 @@
     }
     .nav-links a {
       text-decoration: none;
-      color: var(--gray-600);
+      color: var(--gray-700);
       font-size: 0.875rem;
       font-weight: 500;
       padding: 6px 12px;
@@ -84,7 +81,7 @@
       white-space: nowrap;
     }
     .nav-links a:hover   { color: var(--teal); background: var(--teal-light); }
-    .nav-links a:visited { color: var(--gray-600); }
+    .nav-links a:visited { color: var(--gray-700); }
     .nav-links a:active  { color: var(--teal); background: var(--teal-light); }
     .nav-links a:focus-visible { outline: 2px solid var(--teal); outline-offset: 2px; border-radius: 6px; }
     .nav-links a.active  { color: var(--teal); font-weight: 600; background: var(--teal-light); }
@@ -112,9 +109,7 @@
     .hamburger.open span:nth-child(2) { opacity: 0; }
     .hamburger.open span:nth-child(3) { transform: translateY(-7px) rotate(-45deg); }
 
-    /* ─────────────────────────────────────────
-       HERO
-    ───────────────────────────────────────── */
+    /* HERO */
     .hero {
       position: relative;
       height: 100vh;
@@ -122,15 +117,7 @@
       display: flex;
       align-items: center;
       overflow: hidden;
-      padding-top: 70px;
-    }
-    .hero-img {
-      position: absolute;
-      inset: 0;
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      object-position: center 30%;
+      padding-top: 90px;
     }
     .hero-overlay {
       position: absolute;
@@ -139,6 +126,7 @@
         rgba(10,20,40,0.72) 0%,
         rgba(10,20,40,0.45) 55%,
         rgba(10,20,40,0.15) 100%);
+      z-index: 1;
     }
     .hero-content {
       position: relative;
@@ -195,9 +183,20 @@
       flex-wrap: wrap;
     }
 
-    /* ─────────────────────────────────────────
-       BUTTONS
-    ───────────────────────────────────────── */
+    /* CAROUSEL */
+    .hero-carousel { position: absolute; inset: 0; }
+    .hero-slides { position: absolute; inset: 0; }
+    .hero-slide { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: center 30%; opacity: 0; transition: opacity 0.7s ease; }
+    .hero-slide.active { opacity: 1; }
+    .carousel-btn { position: absolute; top: 50%; transform: translateY(-50%); background: rgba(255,255,255,0.2); border: none; color: white; font-size: 2rem; width: 44px; height: 44px; border-radius: 50%; cursor: pointer; z-index: 3; display: flex; align-items: center; justify-content: center; transition: background 0.2s; }
+    .carousel-btn:hover { background: rgba(255,255,255,0.35); }
+    .carousel-prev { left: 1.5rem; }
+    .carousel-next { right: 1.5rem; }
+    .carousel-dots { position: absolute; bottom: 1.25rem; left: 50%; transform: translateX(-50%); display: flex; gap: 6px; z-index: 3; }
+    .carousel-dot { width: 8px; height: 8px; border-radius: 50%; background: rgba(255,255,255,0.5); cursor: pointer; transition: background 0.2s; }
+    .carousel-dot.active { background: white; }
+
+    /* BUTTONS */
     .btn {
       display: inline-flex;
       align-items: center;
@@ -250,56 +249,33 @@
       transform: translateY(-2px);
     }
 
-    /* ─────────────────────────────────────────
-       STATS BAR
-    ───────────────────────────────────────── */
+    /* STATS BAR */
     .stats-bar {
       background: var(--teal);
       padding: 3.5rem 2rem;
     }
-    .stats-inner {
+    .stats-volunteer-cta {
       max-width: 1100px;
       margin: 0 auto;
-      display: grid;
-      grid-template-columns: repeat(4, 1fr);
-      gap: 2rem;
-    }
-    .stat-item {
       text-align: center;
+    }
+    .stats-volunteer-cta h3 {
+      font-size: clamp(1.5rem, 2.8vw, 2rem);
+      font-weight: 800;
       color: var(--white);
+      letter-spacing: -0.5px;
+      margin-bottom: 0.75rem;
     }
-    .stat-icon-wrap {
-      width: 52px;
-      height: 52px;
-      background: rgba(255,255,255,0.18);
-      border-radius: 14px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      margin: 0 auto 1rem;
-    }
-    .stat-number {
-      display: block;
-      font-size: 2.6rem;
-      font-weight: 900;
-      letter-spacing: -1px;
-      line-height: 1;
-      margin-bottom: 0.4rem;
-    }
-    .stat-label {
-      font-size: 0.88rem;
-      font-weight: 500;
-      opacity: 0.88;
-    }
-    .stat-divider {
-      width: 1px;
-      background: rgba(255,255,255,0.25);
-      align-self: stretch;
+    .stats-volunteer-cta p {
+      color: rgba(255,255,255,0.85);
+      font-size: 1rem;
+      margin-bottom: 2rem;
+      max-width: 480px;
+      margin-left: auto;
+      margin-right: auto;
     }
 
-    /* ─────────────────────────────────────────
-       SECTION COMMON
-    ───────────────────────────────────────── */
+    /* SECTION COMMON */
     .section {
       padding: 5.5rem 2rem;
     }
@@ -317,14 +293,13 @@
     .section-tag {
       display: inline-block;
       color: var(--teal);
-      font-size: 0.78rem;
+      font-size: 1.2rem;
       font-weight: 700;
-      letter-spacing: 2.5px;
-      text-transform: uppercase;
+      letter-spacing: 0.5px;
       margin-bottom: 0.75rem;
     }
     .section-title {
-      font-size: clamp(1.75rem, 3vw, 2.4rem);
+      font-size: clamp(1.6rem, 2.5vw, 2rem);
       font-weight: 800;
       color: var(--gray-900);
       letter-spacing: -0.75px;
@@ -332,16 +307,69 @@
     }
     .section-subtitle {
       margin-top: 0.75rem;
-      font-size: 1rem;
+      font-size: 0.9rem;
       color: var(--gray-600);
       max-width: 520px;
       margin-left: auto;
       margin-right: auto;
     }
 
-    /* ─────────────────────────────────────────
-       LINHAS DE AÇÃO CARDS
-    ───────────────────────────────────────── */
+    /* TESTIMONIALS */
+    .testimonials-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 2rem;
+    }
+    .testimonial-card {
+      background: var(--white);
+      border: 1.5px solid var(--gray-200);
+      border-radius: 20px;
+      padding: 2rem 2rem 1.75rem;
+      display: flex;
+      flex-direction: column;
+      gap: 1.25rem;
+    }
+    .quote-mark {
+      font-size: 3.5rem;
+      line-height: 1;
+      color: var(--teal);
+      font-family: Georgia, serif;
+      margin-bottom: -0.5rem;
+    }
+    .testimonial-text {
+      font-size: 1rem;
+      color: var(--gray-700);
+      line-height: 1.75;
+      flex: 1;
+    }
+    .testimonial-author {
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+      margin-top: 0.5rem;
+    }
+    .author-icon {
+      width: 56px; height: 56px;
+      border-radius: 50%;
+      background: var(--teal-light);
+      border: 2px solid var(--teal);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+    .author-name {
+      font-size: 0.95rem;
+      font-weight: 700;
+      color: var(--gray-900);
+    }
+    .author-role {
+      font-size: 0.82rem;
+      color: var(--teal);
+      font-weight: 500;
+    }
+
+    /* LINHAS DE AÇÃO CARDS */
     .cards-grid {
       display: grid;
       grid-template-columns: repeat(3, 1fr);
@@ -382,64 +410,7 @@
       line-height: 1.65;
     }
 
-    /* ─────────────────────────────────────────
-       TESTIMONIALS
-    ───────────────────────────────────────── */
-    .testimonials-grid {
-      display: grid;
-      grid-template-columns: repeat(2, 1fr);
-      gap: 2rem;
-    }
-    .testimonial-card {
-      background: var(--white);
-      border-radius: 18px;
-      padding: 2.25rem;
-      box-shadow: 0 4px 24px rgba(0,0,0,0.07);
-      display: flex;
-      flex-direction: column;
-    }
-    .quote-mark {
-      font-size: 4rem;
-      line-height: 0.8;
-      color: var(--teal);
-      font-family: Georgia, serif;
-      margin-bottom: 1rem;
-      opacity: 0.6;
-    }
-    .testimonial-text {
-      font-size: 0.975rem;
-      color: var(--gray-600);
-      line-height: 1.75;
-      font-style: italic;
-      flex: 1;
-      margin-bottom: 1.5rem;
-    }
-    .testimonial-author {
-      display: flex;
-      align-items: center;
-      gap: 0.875rem;
-    }
-    .author-photo {
-      width: 48px;
-      height: 48px;
-      border-radius: 50%;
-      object-fit: cover;
-      border: 2px solid var(--teal-light);
-    }
-    .author-name {
-      font-size: 0.95rem;
-      font-weight: 700;
-      color: var(--gray-900);
-    }
-    .author-role {
-      font-size: 0.8rem;
-      color: var(--gray-400);
-      margin-top: 1px;
-    }
-
-    /* ─────────────────────────────────────────
-       CTA BANNER
-    ───────────────────────────────────────── */
+    /* CTA BANNER */
     .cta-banner {
       background: var(--orange);
       padding: 5rem 2rem;
@@ -483,9 +454,7 @@
       margin-right: auto;
     }
 
-    /* ─────────────────────────────────────────
-       FOOTER
-    ───────────────────────────────────────── */
+    /* FOOTER */
     footer {
       background: var(--orange);
       border-top: 1px solid rgba(255,255,255,0.18);
@@ -497,13 +466,6 @@
       display: grid;
       grid-template-columns: 1.2fr 1fr;
       gap: 4rem;
-    }
-    .footer-logo-text {
-      font-size: 1.8rem;
-      font-weight: 900;
-      color: var(--white);
-      letter-spacing: -1px;
-      margin-bottom: 0.5rem;
     }
     .footer-tagline {
       color: rgba(255,255,255,0.75);
@@ -529,14 +491,6 @@
       background: rgba(255,255,255,0.32);
       transform: translateY(-2px);
     }
-    .footer-links-col h4 {
-      font-size: 0.85rem;
-      font-weight: 700;
-      color: var(--white);
-      letter-spacing: 1.5px;
-      text-transform: uppercase;
-      margin-bottom: 1.25rem;
-    }
     .footer-links-col ul {
       list-style: none;
       display: grid;
@@ -558,9 +512,7 @@
       color: rgba(255,255,255,0.6);
     }
 
-    /* ─────────────────────────────────────────
-       RESPONSIVE
-    ───────────────────────────────────────── */
+    /* RESPONSIVE */
     @media (max-width: 1024px) {
       .cards-grid { grid-template-columns: repeat(2, 1fr); }
     }
@@ -589,13 +541,7 @@
       .hero h1 { letter-spacing: -0.5px; }
       .hero-content { padding: 0 1.25rem; }
 
-      .stats-inner {
-        grid-template-columns: repeat(2, 1fr);
-        gap: 1.5rem;
-      }
-
       .cards-grid { grid-template-columns: 1fr; }
-      .testimonials-grid { grid-template-columns: 1fr; }
 
       .footer-main {
         grid-template-columns: 1fr;
@@ -606,8 +552,6 @@
     }
 
     @media (max-width: 480px) {
-      .stats-inner { grid-template-columns: repeat(2, 1fr); gap: 1rem; }
-      .stat-number { font-size: 2rem; }
       .hero-btns { flex-direction: column; }
       .btn { justify-content: center; }
     }
@@ -615,12 +559,29 @@
 </head>
 <body>
 
-  <!-- ═══════════════════════════════════════
-       NAVBAR
-  ═══════════════════════════════════════ -->
+  <div id="cookie-banner" style="display:none;position:fixed;bottom:0;left:0;right:0;z-index:10000;background:#1e293b;color:#fff;padding:1.25rem 2rem;align-items:center;justify-content:space-between;gap:1rem;flex-wrap:wrap;box-shadow:0 -4px 24px rgba(0,0,0,0.18);">
+    <p style="margin:0;font-size:0.875rem;line-height:1.6;max-width:600px;">Utilizamos cookies para melhorar a sua experiência. Pode aceitar todos, rejeitar os não essenciais ou personalizar as suas preferências. <a href="politica-de-cookies.html" style="color:#2BBFBF;text-decoration:underline;">Saiba mais</a></p>
+    <div style="display:flex;gap:0.75rem;flex-shrink:0;flex-wrap:wrap;">
+      <button onclick="setCookieConsent('rejected')" style="padding:8px 18px;border-radius:8px;border:1.5px solid rgba(255,255,255,0.3);background:transparent;color:#fff;font-size:0.85rem;font-weight:500;cursor:pointer;">Rejeitar</button>
+      <button onclick="setCookieConsent('custom')" style="padding:8px 18px;border-radius:8px;border:1.5px solid rgba(255,255,255,0.3);background:transparent;color:#fff;font-size:0.85rem;font-weight:500;cursor:pointer;">Personalizar</button>
+      <button onclick="setCookieConsent('accepted')" style="padding:8px 18px;border-radius:8px;border:none;background:#2BBFBF;color:#fff;font-size:0.85rem;font-weight:600;cursor:pointer;">Aceitar todos</button>
+    </div>
+  </div>
+  <script>
+    (function(){
+      if(!localStorage.getItem('cookie_consent')){
+        document.getElementById('cookie-banner').style.display='flex';
+      }
+    })();
+    function setCookieConsent(v){
+      localStorage.setItem('cookie_consent',v);
+      document.getElementById('cookie-banner').style.display='none';
+    }
+  </script>
+
   <nav id="navbar">
     <a href="index.html" class="logo">
-      <span class="logo-text">LABIT<em>&amp;E</em></span>
+      <img src="img/Logotipos Parcerias %26 Apoios_LABIT%26E/1.png" alt="LABIT&E" style="height: 90px; width: auto; margin-left: -40px;" />
     </a>
 
     <button class="hamburger" id="hamburger" aria-label="Abrir menu" aria-expanded="false">
@@ -633,95 +594,43 @@
       <li><a href="index.html" class="active">Início</a></li>
       <li><a href="quem-somos.html">Quem Somos</a></li>
       <li><a href="projetos.html">Projetos</a></li>
-      <li><a href="iniciativas.html">Iniciativas</a></li>
       <li><a href="como-contribuir.html">Como Contribuir</a></li>
       <li><a href="parceiros.html">Parceiros</a></li>
       <li><a href="contactos.html">Contactos</a></li>
     </ul>
   </nav>
 
-  <!-- ═══════════════════════════════════════
-       HERO
-  ═══════════════════════════════════════ -->
   <section class="hero">
-    <img
-      class="hero-img"
-      src="https://images.unsplash.com/photo-1529156069898-49953e39b3ac?w=1600&q=80"
-      alt="Grupo diverso de pessoas colaborando"
-    />
+    <div class="hero-carousel" id="heroCarousel">
+      <div class="hero-slides">
+        <img class="hero-slide active" src="img/others/Pagina Inicio_Rolagem Horizontal_1.jpg" alt="LABIT&E" />
+        <img class="hero-slide" src="img/others/Pagina Inicio_Rolagem Horizontal_2.jpg" alt="LABIT&E" />
+        <img class="hero-slide" src="img/others/Pagina Inicio_Rolagem Horizontal_3.jpeg" alt="LABIT&E" />
+      </div>
+      <button class="carousel-btn carousel-prev" aria-label="Anterior">&#8249;</button>
+      <button class="carousel-btn carousel-next" aria-label="Seguinte">&#8250;</button>
+      <div class="carousel-dots">
+        <span class="carousel-dot active"></span>
+        <span class="carousel-dot"></span>
+        <span class="carousel-dot"></span>
+      </div>
+    </div>
     <div class="hero-overlay"></div>
     <div class="hero-content">
-      <div class="hero-eyebrow"><span></span>LABIT&amp;E — Associação</div>
       <h1>Tech for a<br><em>Better Future</em></h1>
       <p>Promovemos o impacto social através da tecnologia e da inovação, criando oportunidades reais para quem mais precisa.</p>
       <div class="hero-btns">
-        <a href="projetos.html" class="btn btn-teal">
+        <a href="como-contribuir.html" class="btn btn-teal" style="font-size: 1.1rem; padding: 18px 40px; font-weight: 700;">
           <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
-          Conhece os Projetos
-        </a>
-        <a href="como-contribuir.html" class="btn btn-outline-white">
           Junta-te a Nós
         </a>
+        <a href="projetos.html" class="btn btn-outline-white">
+          Conhece os Projetos
+        </a>
       </div>
     </div>
   </section>
 
-  <!-- ═══════════════════════════════════════
-       IMPACT STATS BAR
-  ═══════════════════════════════════════ -->
-  <section class="stats-bar">
-    <div class="stats-inner">
-
-      <div class="stat-item">
-        <div class="stat-icon-wrap">
-          <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-            <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/>
-            <circle cx="9" cy="7" r="4"/>
-            <path d="M23 21v-2a4 4 0 0 0-3-3.87"/>
-            <path d="M16 3.13a4 4 0 0 1 0 7.75"/>
-          </svg>
-        </div>
-        <span class="stat-number">120+</span>
-        <p class="stat-label">Voluntários</p>
-      </div>
-
-      <div class="stat-item">
-        <div class="stat-icon-wrap">
-          <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-            <circle cx="12" cy="12" r="10"/>
-            <polyline points="12 6 12 12 16 14"/>
-          </svg>
-        </div>
-        <span class="stat-number">3 500+</span>
-        <p class="stat-label">Horas de Voluntariado</p>
-      </div>
-
-      <div class="stat-item">
-        <div class="stat-icon-wrap">
-          <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-            <polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/>
-          </svg>
-        </div>
-        <span class="stat-number">45+</span>
-        <p class="stat-label">Iniciativas</p>
-      </div>
-
-      <div class="stat-item">
-        <div class="stat-icon-wrap">
-          <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-            <path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/>
-          </svg>
-        </div>
-        <span class="stat-number">2 000+</span>
-        <p class="stat-label">Pessoas Ajudadas</p>
-      </div>
-
-    </div>
-  </section>
-
-  <!-- ═══════════════════════════════════════
-       LINHAS DE AÇÃO
-  ═══════════════════════════════════════ -->
   <section class="section">
     <div class="section-inner">
       <div class="section-header">
@@ -731,42 +640,30 @@
       </div>
       <div class="cards-grid">
 
-        <!-- 1 -->
         <div class="card">
           <div class="card-icon">
-            <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#2BBFBF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-              <path d="M12 20h9"/><path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"/>
-            </svg>
+            <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#2BBFBF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="13.5" cy="6.5" r=".5" fill="currentColor"/><circle cx="17.5" cy="10.5" r=".5" fill="currentColor"/><circle cx="8.5" cy="7.5" r=".5" fill="currentColor"/><circle cx="6.5" cy="12.5" r=".5" fill="currentColor"/><path d="M12 2C6.5 2 2 6.5 2 12s4.5 10 10 10c.926 0 1.648-.746 1.648-1.688 0-.437-.18-.835-.437-1.125-.29-.289-.438-.652-.438-1.125a1.64 1.64 0 0 1 1.668-1.668h1.996c3.051 0 5.555-2.503 5.555-5.554C21.965 6.012 17.461 2 12 2z"/></svg>
           </div>
           <h3>Artes e Cultura</h3>
           <p>Utilizamos a arte como instrumento de inclusão, expressão e transformação social.</p>
         </div>
 
-        <!-- 2 -->
         <div class="card">
           <div class="card-icon">
-            <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#2BBFBF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-              <path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/>
-            </svg>
+            <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#2BBFBF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
           </div>
           <h3>Envelhecimento Ativo</h3>
           <p>Promovemos o envelhecimento ativo através da tecnologia como ferramenta de inclusão e bem-estar.</p>
         </div>
 
-        <!-- 3 -->
         <div class="card">
           <div class="card-icon">
-            <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#2BBFBF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-              <path d="M2 12c0 0 4-8 10-8s10 8 10 8-4 8-10 8S2 12 2 12z"/>
-              <path d="M7 12c0-2.76 2.24-5 5-5s5 2.24 5 5"/>
-              <line x1="12" y1="2" x2="12" y2="22"/>
-            </svg>
+            <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#2BBFBF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="5" r="3"/><line x1="12" y1="8" x2="12" y2="22"/><path d="M5 15H2a10 10 0 0 0 20 0h-3"/></svg>
           </div>
           <h3>Cultura do Mar</h3>
           <p>Valorizamos o mar como património natural, cultural e económico, promovendo a economia azul.</p>
         </div>
 
-        <!-- 4 -->
         <div class="card">
           <div class="card-icon">
             <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#2BBFBF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
@@ -778,7 +675,6 @@
           <p>Promovemos a orientação e capacitação de jovens em contextos vulneráveis.</p>
         </div>
 
-        <!-- 5 -->
         <div class="card">
           <div class="card-icon">
             <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#2BBFBF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
@@ -791,13 +687,9 @@
           <p>Apoiamos organizações sociais no seu processo de modernização e transição digital.</p>
         </div>
 
-        <!-- 6 -->
         <div class="card">
           <div class="card-icon">
-            <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#2BBFBF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-              <path d="M12 22s-8-4.5-8-11.8A8 8 0 0 1 12 2a8 8 0 0 1 8 8.2c0 7.3-8 11.8-8 11.8z"/>
-              <circle cx="12" cy="10" r="3"/>
-            </svg>
+            <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#2BBFBF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="1 4 1 10 7 10"/><polyline points="23 20 23 14 17 14"/><path d="M20.49 9A9 9 0 0 0 5.64 5.64L1 10m22 4-4.64 4.36A9 9 0 0 1 3.51 15"/></svg>
           </div>
           <h3>Sustentabilidade Ambiental</h3>
           <p>Incentivamos práticas sustentáveis e consciência ambiental e ação comunitária.</p>
@@ -822,11 +714,9 @@
           <div class="quote-mark">"</div>
           <p class="testimonial-text">Participar nos projetos da LABIT&amp;E transformou a minha visão sobre o impacto que a tecnologia pode ter na vida das pessoas. Uma experiência que recomendo a todos — aprendi tanto quanto dei.</p>
           <div class="testimonial-author">
-            <img
-              class="author-photo"
-              src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=120&q=80"
-              alt="João Silva"
-            />
+            <div class="author-icon">
+              <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="#2BBFBF" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4"/><path d="M4 20c0-4 3.6-7 8-7s8 3 8 7"/></svg>
+            </div>
             <div>
               <p class="author-name">João Silva</p>
               <p class="author-role">Voluntário — Mentoria de Jovens</p>
@@ -838,13 +728,11 @@
           <div class="quote-mark">"</div>
           <p class="testimonial-text">A LABIT&amp;E ajudou a nossa organização a dar um salto tecnológico que parecia impossível. Com o apoio deles, digitalizámos processos e chegámos a muito mais pessoas da comunidade.</p>
           <div class="testimonial-author">
-            <img
-              class="author-photo"
-              src="https://images.unsplash.com/photo-1494790108377-be9c29b29330?w=120&q=80"
-              alt="Ana Costa"
-            />
+            <div class="author-icon">
+              <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="#2BBFBF" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4"/><path d="M4 20c0-4 3.6-7 8-7s8 3 8 7"/></svg>
+            </div>
             <div>
-              <p class="author-name">Ana Costa</p>
+              <p class="author-name">Maria Martins</p>
               <p class="author-role">Parceira Institucional</p>
             </div>
           </div>
@@ -854,57 +742,49 @@
     </div>
   </section>
 
-  <!-- ═══════════════════════════════════════
-       CTA BANNER
-  ═══════════════════════════════════════ -->
-  <section class="cta-banner">
-    <div class="cta-banner-inner">
-      <h2>Faz parte da mudança</h2>
-      <p>Junta-te a uma comunidade de pessoas que acredita que a tecnologia pode transformar o mundo para melhor.</p>
+  <section class="stats-bar">
+    <div class="stats-volunteer-cta">
+      <h3>Junta-te aos nossos voluntários</h3>
+      <p>Transforma o teu tempo em impacto real. Descobre como podes contribuir para uma sociedade mais justa e digital.</p>
       <a href="como-contribuir.html" class="btn btn-white">
-        Como Contribuir
+        Junta-te a Nós
         <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
       </a>
     </div>
   </section>
 
-  <!-- ═══════════════════════════════════════
-       FOOTER
-  ═══════════════════════════════════════ -->
+
   <footer>
     <div class="footer-main">
 
-      <!-- Left column -->
       <div>
-        <div class="footer-logo-text">LABIT&amp;E</div>
+        <img src="img/Logotipos Parcerias %26 Apoios_LABIT%26E/3.png" alt="LABIT&E" style="height: 36px; width: auto; margin-bottom: 0.5rem; display: block;" />
         <p class="footer-tagline">Tech for a Better Future</p>
         <div class="social-icons">
-          <a href="#" class="social-icon" aria-label="Facebook">
+          <a href="https://www.facebook.com/people/Labite/61576694665163/" target="_blank" rel="noopener" class="social-icon" aria-label="Facebook">
             <svg width="20" height="20" viewBox="0 0 24 24" fill="white">
               <path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"/>
             </svg>
           </a>
-          <a href="#" class="social-icon" aria-label="Instagram">
+          <a href="https://www.instagram.com/labite.betterfuture/" target="_blank" rel="noopener" class="social-icon" aria-label="Instagram">
             <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
               <rect x="2" y="2" width="20" height="20" rx="5" ry="5"/>
               <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/>
               <line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/>
             </svg>
           </a>
+          <a href="https://www.linkedin.com/company/associa%C3%A7%C3%A3o-labite/?originalSubdomain=pt" target="_blank" rel="noopener" class="social-icon" aria-label="LinkedIn">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="white"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"/><rect x="2" y="9" width="4" height="12"/><circle cx="4" cy="4" r="2"/></svg>
+          </a>
         </div>
       </div>
 
-      <!-- Right column -->
       <div class="footer-links-col">
-        <h4>Links Úteis</h4>
         <ul>
-          <li><a href="contactos.html">Contactos</a></li>
-          <li><a href="#">Maps</a></li>
-          <li><a href="#">FAQ</a></li>
-          <li><a href="#">Política de Privacidade</a></li>
-          <li><a href="#">Política de Cookies</a></li>
-          <li><a href="#">Termos e Condições</a></li>
-          <li><a href="#">Livro de Reclamações</a></li>
+          <li><a href="faq.html">FAQ</a></li>
+          <li><a href="politica-de-privacidade.html">Política de Privacidade</a></li>
+          <li><a href="politica-de-cookies.html">Política de Cookies</a></li>
+          <li><a href="https://www.linkedin.com/company/associa%C3%A7%C3%A3o-labite/?originalSubdomain=pt" target="_blank" rel="noopener">LinkedIn</a></li>
         </ul>
       </div>
 
@@ -914,12 +794,8 @@
     </div>
   </footer>
 
-  <!-- ═══════════════════════════════════════
-       JAVASCRIPT
-  ═══════════════════════════════════════ -->
   <script>
-    // Pages not yet built — intercept navigation and show toast instead
-    const BUILT_PAGES = ['index.html','quem-somos.html','projetos.html','carreiras-tecnologicas.html','recomputar.html','crearte.html','labitevozes.html','mar-a-dentro.html','iniciativas.html','como-contribuir.html','parceiros.html','contactos.html'];
+    const BUILT_PAGES = ['index.html','quem-somos.html','projetos.html','carreiras-tecnologicas.html','recomputar.html','crearte.html','labitevozes.html','mar-a-dentro.html','como-contribuir.html','parceiros.html','contactos.html','faq.html','politica-de-cookies.html','politica-de-privacidade.html'];
 
     function closeMenu() {
       navLinks.classList.remove('open');
@@ -941,7 +817,6 @@
       t._timer = setTimeout(() => { t.style.opacity = '0'; }, 2500);
     }
 
-    // Hamburger toggle
     const hamburger = document.getElementById('hamburger');
     const navLinks  = document.getElementById('nav-links');
 
@@ -951,14 +826,12 @@
       hamburger.setAttribute('aria-expanded', isOpen);
     });
 
-    // Close on outside click
     document.addEventListener('click', e => {
       if (!hamburger.contains(e.target) && !navLinks.contains(e.target)) {
         closeMenu();
       }
     });
 
-    // Close menu + guard unbuilt pages on nav link click
     navLinks.querySelectorAll('a').forEach(link => {
       link.addEventListener('click', e => {
         closeMenu();
@@ -967,19 +840,38 @@
           const filename = href.split('/').pop();
           if (!BUILT_PAGES.includes(filename)) {
             e.preventDefault();
-            showToast('Página em construção — em breve disponível');
+            showToast('Página em construção, em breve disponível');
           }
         }
       });
     });
 
-    // Navbar shadow on scroll
     const navbar = document.getElementById('navbar');
     window.addEventListener('scroll', () => {
       navbar.style.boxShadow = window.scrollY > 10
         ? '0 2px 12px rgba(0,0,0,0.10)'
         : '0 1px 0 #e2e8f0';
     });
+
+    // Hero carousel
+    (function(){
+      const slides = document.querySelectorAll('.hero-slide');
+      const dots = document.querySelectorAll('.carousel-dot');
+      let current = 0;
+      let timer;
+      function goTo(n) {
+        slides[current].classList.remove('active');
+        dots[current].classList.remove('active');
+        current = (n + slides.length) % slides.length;
+        slides[current].classList.add('active');
+        dots[current].classList.add('active');
+      }
+      function autoPlay() { timer = setInterval(() => goTo(current + 1), 5000); }
+      document.querySelector('.carousel-next').addEventListener('click', () => { clearInterval(timer); goTo(current + 1); autoPlay(); });
+      document.querySelector('.carousel-prev').addEventListener('click', () => { clearInterval(timer); goTo(current - 1); autoPlay(); });
+      dots.forEach((d, i) => d.addEventListener('click', () => { clearInterval(timer); goTo(i); autoPlay(); }));
+      autoPlay();
+    })();
   </script>
 </body>
 </html>

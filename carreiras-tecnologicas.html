@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Carreiras Tecnológicas — LABIT&amp;E</title>
+  <title>Carreiras Tecnológicas, LABIT&amp;E</title>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet" />
   <style>
     *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
@@ -17,10 +17,8 @@
     body { font-family: 'Inter', sans-serif; color: var(--gray-800); line-height: 1.6; background: var(--white); }
 
     /* NAV */
-    nav { position: fixed; top: 0; left: 0; right: 0; z-index: 999; height: 70px; background: rgba(255,255,255,0.97); backdrop-filter: blur(8px); box-shadow: 0 1px 0 var(--gray-200); display: flex; align-items: center; justify-content: space-between; padding: 0 2rem; }
+    nav { position: fixed; top: 0; left: 0; right: 0; z-index: 999; height: 90px; background: rgba(255,255,255,0.97); backdrop-filter: blur(8px); box-shadow: 0 1px 0 var(--gray-200); display: flex; align-items: center; justify-content: space-between; padding: 0 2rem; }
     .logo { text-decoration: none; display: flex; align-items: center; }
-    .logo-text { font-size: 1.55rem; font-weight: 900; letter-spacing: -1px; color: var(--teal); }
-    .logo-text em { font-style: normal; color: var(--orange); }
     .nav-links { list-style: none; display: flex; align-items: center; gap: 0.25rem; }
     .nav-links a { text-decoration: none; color: var(--gray-600); font-size: 0.875rem; font-weight: 500; padding: 6px 12px; border-radius: 6px; transition: color 0.2s, background 0.2s; white-space: nowrap; }
     .nav-links a:hover   { color: var(--teal); background: var(--teal-light); }
@@ -35,9 +33,19 @@
     .hamburger.open span:nth-child(3) { transform: translateY(-7px) rotate(-45deg); }
 
     /* PAGE HERO */
-    .page-hero { position: relative; height: 56vh; min-height: 400px; display: flex; align-items: center; justify-content: center; text-align: center; padding-top: 70px; overflow: hidden; }
-    .page-hero-img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: center 35%; }
-    .page-hero-overlay { position: absolute; inset: 0; background: linear-gradient(to bottom, rgba(10,20,40,0.72) 0%, rgba(10,20,40,0.50) 100%); }
+    .page-hero { position: relative; height: 56vh; min-height: 400px; display: flex; align-items: center; justify-content: center; text-align: center; padding-top: 90px; overflow: hidden; }
+    .hero-carousel { position: absolute; inset: 0; }
+    .hero-slides { position: absolute; inset: 0; }
+    .hero-slide { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: center 35%; opacity: 0; transition: opacity 0.7s ease; }
+    .hero-slide.active { opacity: 1; }
+    .page-hero-overlay { position: absolute; inset: 0; background: linear-gradient(to bottom, rgba(10,20,40,0.72) 0%, rgba(10,20,40,0.50) 100%); z-index: 1; }
+    .carousel-btn { position: absolute; top: 50%; transform: translateY(-50%); background: rgba(255,255,255,0.2); border: none; color: white; font-size: 2rem; width: 44px; height: 44px; border-radius: 50%; cursor: pointer; z-index: 3; display: flex; align-items: center; justify-content: center; transition: background 0.2s; }
+    .carousel-btn:hover { background: rgba(255,255,255,0.35); }
+    .carousel-prev { left: 1.5rem; }
+    .carousel-next { right: 1.5rem; }
+    .carousel-dots { position: absolute; bottom: 1.25rem; left: 50%; transform: translateX(-50%); display: flex; gap: 6px; z-index: 3; }
+    .carousel-dot { width: 8px; height: 8px; border-radius: 50%; background: rgba(255,255,255,0.5); cursor: pointer; transition: background 0.2s; }
+    .carousel-dot.active { background: white; }
     .page-hero-content { position: relative; z-index: 2; padding: 0 2rem; }
     .breadcrumb { display: inline-flex; align-items: center; gap: 8px; color: rgba(255,255,255,0.65); font-size: 0.82rem; font-weight: 500; margin-bottom: 1.25rem; }
     .breadcrumb a { color: rgba(255,255,255,0.65); text-decoration: none; }
@@ -49,20 +57,11 @@
     .section { padding: 5rem 2rem; }
     .section-alt { background: var(--gray-50); }
     .section-inner { max-width: 860px; margin: 0 auto; }
-    .section-inner-wide { max-width: 1100px; margin: 0 auto; }
     .desc-tag { display: inline-block; color: var(--teal); font-size: 0.78rem; font-weight: 700; letter-spacing: 2.5px; text-transform: uppercase; margin-bottom: 1rem; }
     .desc-title { font-size: clamp(1.6rem, 2.8vw, 2.1rem); font-weight: 800; color: var(--gray-900); letter-spacing: -0.5px; margin-bottom: 1.5rem; line-height: 1.2; }
     .desc-text { font-size: 1.05rem; color: var(--gray-600); line-height: 1.85; }
     .desc-text p + p { margin-top: 1.25rem; }
     .desc-accent { display: flex; align-items: flex-start; gap: 1rem; background: var(--teal-light); border-left: 4px solid var(--teal); border-radius: 0 12px 12px 0; padding: 1.25rem 1.5rem; margin-top: 2rem; font-size: 1rem; font-weight: 500; color: var(--gray-800); font-style: italic; line-height: 1.7; }
-
-    /* STATS BAR */
-    .stats-bar { background: var(--teal); padding: 3.5rem 2rem; }
-    .stats-inner { max-width: 860px; margin: 0 auto; display: grid; grid-template-columns: repeat(3, 1fr); gap: 2rem; }
-    .stat-item { text-align: center; color: var(--white); }
-    .stat-icon-wrap { width: 52px; height: 52px; background: rgba(255,255,255,0.18); border-radius: 14px; display: flex; align-items: center; justify-content: center; margin: 0 auto 1rem; }
-    .stat-number { display: block; font-size: 2.8rem; font-weight: 900; letter-spacing: -1px; line-height: 1; margin-bottom: 0.4rem; }
-    .stat-label { font-size: 0.88rem; font-weight: 500; opacity: 0.88; }
 
     /* DIRECTOR */
     .director-section { padding: 5rem 2rem; }
@@ -73,15 +72,19 @@
     .director-name { font-size: 1.1rem; font-weight: 700; color: var(--gray-900); margin-bottom: 0.25rem; }
     .director-role { font-size: 0.82rem; font-weight: 600; color: var(--teal); text-transform: uppercase; letter-spacing: 1px; }
     .section-center-header { text-align: center; margin-bottom: 2.5rem; }
-    .section-tag { display: inline-block; color: var(--teal); font-size: 0.78rem; font-weight: 700; letter-spacing: 2.5px; text-transform: uppercase; margin-bottom: 0.5rem; }
+    .section-tag { display: inline-block; color: var(--teal); font-size: 1.2rem; font-weight: 700; letter-spacing: 0.5px; text-transform: uppercase; margin-bottom: 0.5rem; }
     .section-title { font-size: clamp(1.6rem, 2.5vw, 2rem); font-weight: 800; color: var(--gray-900); letter-spacing: -0.5px; }
 
-    /* TESTIMONIALS */
-    .testimonials-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 2rem; max-width: 860px; margin: 0 auto; }
-    .testimonial-placeholder { background: var(--white); border: 1.5px dashed var(--gray-200); border-radius: 18px; padding: 2.5rem 2rem; text-align: center; display: flex; flex-direction: column; align-items: center; gap: 1rem; }
-    .placeholder-icon { width: 56px; height: 56px; background: var(--gray-50); border-radius: 50%; display: flex; align-items: center; justify-content: center; }
-    .placeholder-text { font-size: 0.9rem; color: var(--gray-400); font-style: italic; }
-    .placeholder-name { font-size: 0.82rem; color: var(--gray-400); font-weight: 500; margin-top: 0.25rem; }
+    /* PROJECT INFO */
+    .project-info-block { margin-bottom: 2.5rem; padding-bottom: 2.5rem; border-bottom: 1px solid var(--gray-200); }
+    .project-info-block:last-child { border-bottom: none; margin-bottom: 0; }
+    .project-info-title { font-size: 1.1rem; font-weight: 700; color: var(--gray-900); margin-bottom: 1rem; }
+    .project-info-list { list-style: none; display: flex; flex-direction: column; gap: 0.5rem; }
+    .project-info-list li { display: flex; align-items: flex-start; gap: 0.6rem; font-size: 0.95rem; color: var(--gray-600); line-height: 1.6; }
+    .project-info-list li::before { content: ''; width: 6px; height: 6px; border-radius: 50%; background: var(--teal); flex-shrink: 0; margin-top: 0.55rem; }
+    .project-info-text { font-size: 0.95rem; color: var(--gray-600); line-height: 1.7; }
+    .impact-cols { display: grid; grid-template-columns: 1fr 1fr; gap: 2rem; }
+    .impact-group-title { font-size: 0.82rem; font-weight: 700; color: var(--teal); text-transform: uppercase; letter-spacing: 1px; margin-bottom: 0.6rem; }
 
     /* CTA */
     .cta-section { padding: 5rem 2rem; text-align: center; }
@@ -93,12 +96,10 @@
     /* FOOTER */
     footer { background: var(--orange); border-top: 1px solid rgba(255,255,255,0.18); }
     .footer-main { max-width: 1100px; margin: 0 auto; padding: 3.5rem 2rem 2.5rem; display: grid; grid-template-columns: 1.2fr 1fr; gap: 4rem; }
-    .footer-logo-text { font-size: 1.8rem; font-weight: 900; color: var(--white); letter-spacing: -1px; margin-bottom: 0.5rem; }
     .footer-tagline { color: rgba(255,255,255,0.75); font-size: 0.9rem; margin-bottom: 1.5rem; }
     .social-icons { display: flex; gap: 0.75rem; }
     .social-icon { width: 40px; height: 40px; background: rgba(255,255,255,0.18); border-radius: 10px; display: flex; align-items: center; justify-content: center; text-decoration: none; transition: background 0.2s, transform 0.2s; }
     .social-icon:hover { background: rgba(255,255,255,0.32); transform: translateY(-2px); }
-    .footer-links-col h4 { font-size: 0.85rem; font-weight: 700; color: var(--white); letter-spacing: 1.5px; text-transform: uppercase; margin-bottom: 1.25rem; }
     .footer-links-col ul { list-style: none; display: grid; grid-template-columns: 1fr 1fr; gap: 0.6rem 1.5rem; }
     .footer-links-col a { color: rgba(255,255,255,0.80); text-decoration: none; font-size: 0.875rem; transition: color 0.2s; }
     .footer-links-col a:hover { color: var(--white); }
@@ -110,17 +111,29 @@
       .nav-links.open { display: flex; }
       .nav-links a { padding: 12px 8px; border-radius: 8px; font-size: 1rem; }
       .hamburger { display: flex; }
-      .stats-inner { grid-template-columns: 1fr; gap: 1.5rem; }
-      .testimonials-grid { grid-template-columns: 1fr; }
+      .impact-cols { grid-template-columns: 1fr; }
       .footer-main { grid-template-columns: 1fr; gap: 2.5rem; padding: 2.5rem 1.5rem 2rem; }
       .footer-links-col ul { grid-template-columns: 1fr; }
     }
+    @media (max-width: 600px) { .impact-cols { grid-template-columns: 1fr; } }
   </style>
 </head>
 <body>
 
+  <!-- Cookie Consent Banner -->
+  <div id="cookie-banner" style="display:none;position:fixed;bottom:0;left:0;right:0;z-index:10000;background:#1e293b;color:#fff;padding:1.25rem 2rem;align-items:center;justify-content:space-between;gap:1rem;flex-wrap:wrap;box-shadow:0 -4px 24px rgba(0,0,0,0.18);">
+    <p style="margin:0;font-size:0.875rem;line-height:1.6;max-width:640px;">Utilizamos cookies para melhorar a sua experiência e analisar o tráfego do nosso site. <a href="politica-de-cookies.html" style="color:#2BBFBF;text-decoration:underline;">Saiba mais</a></p>
+    <div style="display:flex;gap:0.75rem;flex-wrap:wrap;">
+      <button onclick="setCookieConsent('rejected')" style="padding:8px 16px;border-radius:8px;border:1.5px solid rgba(255,255,255,0.4);background:transparent;color:#fff;font-size:0.85rem;cursor:pointer;">Rejeitar</button>
+      <button onclick="setCookieConsent('custom')" style="padding:8px 16px;border-radius:8px;border:1.5px solid rgba(255,255,255,0.4);background:transparent;color:#fff;font-size:0.85rem;cursor:pointer;">Personalizar</button>
+      <button onclick="setCookieConsent('accepted')" style="padding:8px 18px;border-radius:8px;border:none;background:#2BBFBF;color:#fff;font-size:0.85rem;font-weight:600;cursor:pointer;">Aceitar todos</button>
+    </div>
+  </div>
+
   <nav id="navbar">
-    <a href="index.html" class="logo"><span class="logo-text">LABIT<em>&amp;E</em></span></a>
+    <a href="index.html" class="logo">
+      <img src="img/Logotipos Parcerias %26 Apoios_LABIT%26E/1.png" alt="LABIT&E" style="height: 90px; width: auto; margin-left: -40px;" />
+    </a>
     <button class="hamburger" id="hamburger" aria-label="Abrir menu" aria-expanded="false">
       <span></span><span></span><span></span>
     </button>
@@ -128,7 +141,6 @@
       <li><a href="index.html">Início</a></li>
       <li><a href="quem-somos.html">Quem Somos</a></li>
       <li><a href="projetos.html" class="active">Projetos</a></li>
-      <li><a href="iniciativas.html">Iniciativas</a></li>
       <li><a href="como-contribuir.html">Como Contribuir</a></li>
       <li><a href="parceiros.html">Parceiros</a></li>
       <li><a href="contactos.html">Contactos</a></li>
@@ -136,8 +148,23 @@
   </nav>
 
   <section class="page-hero">
-    <img class="page-hero-img" src="https://images.unsplash.com/photo-1543269865-cbf427effbad?w=1600&q=80" alt="Carreiras Tecnológicas" />
+    <div class="hero-carousel">
+      <div class="hero-slides">
+        <img class="hero-slide active" src="img/Carreiras Tecnologicas/Pagina Sobre Projeto Carreiras Tecnolagicas.png" alt="" />
+        <img class="hero-slide" src="img/Carreiras Tecnologicas/carreiras tecnologicas 1.png" alt="" />
+        <img class="hero-slide" src="img/Carreiras Tecnologicas/carreiras tecnologicas 2.png" alt="" />
+        <img class="hero-slide" src="img/Carreiras Tecnologicas/carreiras tecnologicas 3.png" alt="" />
+      </div>
+    </div>
     <div class="page-hero-overlay"></div>
+    <button class="carousel-btn carousel-prev" aria-label="Anterior">&#8249;</button>
+    <button class="carousel-btn carousel-next" aria-label="Próximo">&#8250;</button>
+    <div class="carousel-dots">
+      <span class="carousel-dot active"></span>
+      <span class="carousel-dot"></span>
+      <span class="carousel-dot"></span>
+      <span class="carousel-dot"></span>
+    </div>
     <div class="page-hero-content">
       <div class="breadcrumb">
         <a href="index.html">Início</a>
@@ -161,37 +188,10 @@
         <p>As iniciativas permitem identificar possíveis carreiras profissionais adequadas a cada jovem, entusiasmar e desenvolver qualidades humanas individuais e coletivas, e alargar as alternativas profissionais que conhecem, apresentando-lhes caminhos inovadores e com elevado potencial.</p>
       </div>
       <div class="desc-accent">
-        "Acreditamos que todos os jovens merecem conhecer o universo das tecnologias — e que o talento não tem endereço, nem origem."
+        "Acreditamos que todos os jovens merecem conhecer o universo das tecnologias e que o talento não tem endereço, nem origem."
       </div>
     </div>
   </section>
-
-  <!-- STATS -->
-  <div class="stats-bar">
-    <div class="stats-inner">
-      <div class="stat-item">
-        <div class="stat-icon-wrap">
-          <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
-        </div>
-        <span class="stat-number">—</span>
-        <p class="stat-label">Voluntários</p>
-      </div>
-      <div class="stat-item">
-        <div class="stat-icon-wrap">
-          <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
-        </div>
-        <span class="stat-number">—</span>
-        <p class="stat-label">Iniciativas</p>
-      </div>
-      <div class="stat-item">
-        <div class="stat-icon-wrap">
-          <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>
-        </div>
-        <span class="stat-number">—</span>
-        <p class="stat-label">Pessoas Ajudadas</p>
-      </div>
-    </div>
-  </div>
 
   <!-- DIRECTOR -->
   <section class="director-section section-alt">
@@ -202,38 +202,106 @@
       </div>
       <div class="director-card">
         <div class="director-photo-wrap">
-          <img class="director-photo" src="https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?w=200&q=80" alt="Diretor de Projeto" />
+          <img class="director-photo" src="img/0_Diretores de Projeto/Rui Alexandre_Presidente e Diretor Carreiras Tecnologicas.jpg" alt="Rui Alexandre" />
           <div class="director-ring"></div>
         </div>
-        <p class="director-name">Nome do Diretor</p>
+        <p class="director-name">Rui Alexandre</p>
         <p class="director-role">Diretor de Projeto</p>
       </div>
     </div>
   </section>
 
-  <!-- TESTIMONIALS -->
+  <!-- PROJECT INFO -->
   <section class="section">
     <div class="section-inner">
-      <div class="section-center-header">
-        <span class="section-tag">Testemunhos</span>
-        <h2 class="section-title">O que dizem os participantes</h2>
+
+      <div class="project-info-block">
+        <p class="project-info-title">Objetivos</p>
+        <ul class="project-info-list">
+            <li>Promover a orientação e motivação de jovens para carreiras tecnológicas</li>
+            <li>Identificar possíveis percursos profissionais para cada jovem</li>
+            <li>Motivar o interesse pelas áreas tecnológicas</li>
+            <li>Dar a conhecer novas oportunidades de futuro</li>
+            <li>Promover o contacto direto com profissionais de IT</li>
+            <li>Apoiar o encaminhamento escolar e profissional</li>
+            <li>Criar relações de mentoria entre jovens e profissionais</li>
+            <li>Desenvolver competências pessoais e sociais</li>
+          </ul>
       </div>
-      <div class="testimonials-grid">
-        <div class="testimonial-placeholder">
-          <div class="placeholder-icon">
-            <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#94a3b8" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
-          </div>
-          <p class="placeholder-text">Testemunho em breve</p>
-          <p class="placeholder-name">— Participante</p>
-        </div>
-        <div class="testimonial-placeholder">
-          <div class="placeholder-icon">
-            <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#94a3b8" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
-          </div>
-          <p class="placeholder-text">Testemunho em breve</p>
-          <p class="placeholder-name">— Participante</p>
-        </div>
+
+      <div class="project-info-block">
+        <p class="project-info-title">Público-alvo</p>
+        <ul class="project-info-list">
+            <li>Jovens entre os 12 e os 18 anos</li>
+            <li>Jovens em situação de risco ou com menos oportunidades</li>
+            <li>Beneficiários indiretos: famílias, escolas, empresas e comunidade</li>
+          </ul>
       </div>
+
+      <div class="project-info-block">
+        <p class="project-info-title">Território</p>
+        <p class="project-info-text">O projeto será desenvolvido inicialmente no concelho de Oeiras, com possibilidade de expansão a outros territórios.</p>
+      </div>
+
+      <div class="project-info-block">
+        <p class="project-info-title">Impacto</p>
+        <div class="impact-cols">
+              <div>
+                <p class="impact-group-title">Jovens</p>
+                <ul class="project-info-list">
+                  <li>Aumento da motivação</li>
+                  <li>Melhor orientação vocacional</li>
+                  <li>Maior confiança e autonomia</li>
+                  <li>Desenvolvimento de competências sociais</li>
+                </ul>
+              </div>
+              <div>
+                <p class="impact-group-title">Comunidade</p>
+                <ul class="project-info-list">
+                  <li>Maior ligação entre jovens, escolas e empresas</li>
+                  <li>Promoção da inclusão social e digital</li>
+                </ul>
+              </div>
+            </div>
+          </div>
+
+      <div class="project-info-block">
+        <p class="project-info-title">Resultados</p>
+        <p class="impact-group-title" style="margin-bottom:0.75rem;">Já Alcançados</p>
+        <p class="project-info-text" style="margin-bottom:1.5rem;">Projeto em fase de implementação, com estrutura e metodologia definidas.</p>
+        <p class="impact-group-title" style="margin-bottom:0.75rem;">Esperados — Curto e Médio Prazo</p>
+        <ul class="project-info-list">
+          <li>Acompanhamento contínuo de jovens</li>
+          <li>Aumento do interesse por carreiras tecnológicas</li>
+          <li>Maior conhecimento sobre opções profissionais</li>
+          <li>Criação de rede de mentores</li>
+          <li>Expansão do projeto</li>
+          <li>Reforço da ligação com empresas e escolas</li>
+        </ul>
+      </div>
+
+      <div class="project-info-block">
+        <p class="project-info-title">ODS — Objetivos de Desenvolvimento Sustentável</p>
+        <ul class="project-info-list">
+          <li>Educação de qualidade</li>
+          <li>Trabalho digno e crescimento económico</li>
+          <li>Indústria, inovação e infraestruturas</li>
+          <li>Reduzir as desigualdades</li>
+          <li>Parcerias para a implementação dos objetivos</li>
+        </ul>
+      </div>
+
+      <div class="project-info-block">
+        <p class="project-info-title">De que forma pode ser apoiado e financiado</p>
+        <ul class="project-info-list">
+          <li>Parcerias com empresas</li>
+          <li>Apoio institucional</li>
+          <li>Financiamento público ou privado</li>
+          <li>Voluntariado</li>
+          <li>Patrocínios e doações</li>
+        </ul>
+      </div>
+
     </div>
   </section>
 
@@ -250,23 +318,20 @@
   <footer>
     <div class="footer-main">
       <div>
-        <div class="footer-logo-text">LABIT&amp;E</div>
+        <img src="img/Logotipos Parcerias %26 Apoios_LABIT%26E/3.png" alt="LABIT&E" style="height: 36px; width: auto; margin-bottom: 0.5rem; display: block;" />
         <p class="footer-tagline">Tech for a Better Future</p>
         <div class="social-icons">
-          <a href="#" class="social-icon" aria-label="Facebook"><svg width="20" height="20" viewBox="0 0 24 24" fill="white"><path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"/></svg></a>
-          <a href="#" class="social-icon" aria-label="Instagram"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="2" width="20" height="20" rx="5" ry="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/></svg></a>
+          <a href="https://www.facebook.com/people/Labite/61576694665163/" target="_blank" rel="noopener" class="social-icon" aria-label="Facebook"><svg width="20" height="20" viewBox="0 0 24 24" fill="white"><path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"/></svg></a>
+          <a href="https://www.instagram.com/labite.betterfuture/" target="_blank" rel="noopener" class="social-icon" aria-label="Instagram"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="2" width="20" height="20" rx="5" ry="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/></svg></a>
+          <a href="https://www.linkedin.com/company/associa%C3%A7%C3%A3o-labite/?originalSubdomain=pt" target="_blank" rel="noopener" class="social-icon" aria-label="LinkedIn"><svg width="20" height="20" viewBox="0 0 24 24" fill="white"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"/><rect x="2" y="9" width="4" height="12"/><circle cx="4" cy="4" r="2"/></svg></a>
         </div>
       </div>
       <div class="footer-links-col">
-        <h4>Links Úteis</h4>
         <ul>
-          <li><a href="contactos.html">Contactos</a></li>
-          <li><a href="#">Maps</a></li>
-          <li><a href="#">FAQ</a></li>
-          <li><a href="#">Política de Privacidade</a></li>
-          <li><a href="#">Política de Cookies</a></li>
-          <li><a href="#">Termos e Condições</a></li>
-          <li><a href="#">Livro de Reclamações</a></li>
+          <li><a href="faq.html">FAQ</a></li>
+          <li><a href="politica-de-privacidade.html">Política de Privacidade</a></li>
+          <li><a href="politica-de-cookies.html">Política de Cookies</a></li>
+          <li><a href="https://www.linkedin.com/company/associa%C3%A7%C3%A3o-labite/?originalSubdomain=pt" target="_blank" rel="noopener">LinkedIn</a></li>
         </ul>
       </div>
     </div>
@@ -274,26 +339,35 @@
   </footer>
 
   <script>
-    const BUILT_PAGES = ['index.html','quem-somos.html','projetos.html','carreiras-tecnologicas.html','recomputar.html','crearte.html','labitevozes.html','mar-a-dentro.html'];
+    (function(){
+      const key = 'cookie_consent';
+      function setCookieConsent(val) { localStorage.setItem(key, val); document.getElementById('cookie-banner').style.display = 'none'; }
+      window.setCookieConsent = setCookieConsent;
+      if (!localStorage.getItem(key)) { document.getElementById('cookie-banner').style.display = 'flex'; }
+    })();
+
+    const BUILT_PAGES = ['index.html','quem-somos.html','projetos.html','carreiras-tecnologicas.html','recomputar.html','crearte.html','labitevozes.html','mar-a-dentro.html','como-contribuir.html','parceiros.html','contactos.html','faq.html','politica-de-cookies.html','politica-de-privacidade.html'];
     function closeMenu() { navLinks.classList.remove('open'); hamburger.classList.remove('open'); hamburger.setAttribute('aria-expanded','false'); }
-    function showToast(msg) {
-      let t = document.getElementById('nav-toast');
-      if (!t) { t = document.createElement('div'); t.id = 'nav-toast'; t.style.cssText = 'position:fixed;bottom:2rem;left:50%;transform:translateX(-50%);background:#1e293b;color:#fff;padding:12px 24px;border-radius:10px;font-size:0.9rem;font-weight:500;z-index:9999;box-shadow:0 8px 24px rgba(0,0,0,0.2);transition:opacity 0.3s'; document.body.appendChild(t); }
-      t.textContent = msg; t.style.opacity = '1'; clearTimeout(t._timer); t._timer = setTimeout(() => { t.style.opacity = '0'; }, 2500);
-    }
+    function showToast(msg) { let t = document.getElementById('nav-toast'); if (!t) { t = document.createElement('div'); t.id = 'nav-toast'; t.style.cssText = 'position:fixed;bottom:2rem;left:50%;transform:translateX(-50%);background:#1e293b;color:#fff;padding:12px 24px;border-radius:10px;font-size:0.9rem;font-weight:500;z-index:9999;box-shadow:0 8px 24px rgba(0,0,0,0.2);transition:opacity 0.3s'; document.body.appendChild(t); } t.textContent = msg; t.style.opacity = '1'; clearTimeout(t._timer); t._timer = setTimeout(() => { t.style.opacity = '0'; }, 2500); }
     const hamburger = document.getElementById('hamburger');
     const navLinks  = document.getElementById('nav-links');
     hamburger.addEventListener('click', () => { const o = navLinks.classList.toggle('open'); hamburger.classList.toggle('open', o); hamburger.setAttribute('aria-expanded', o); });
     document.addEventListener('click', e => { if (!hamburger.contains(e.target) && !navLinks.contains(e.target)) closeMenu(); });
-    navLinks.querySelectorAll('a').forEach(link => {
-      link.addEventListener('click', e => {
-        closeMenu();
-        const href = link.getAttribute('href');
-        if (href && !href.startsWith('#')) { const f = href.split('/').pop(); if (!BUILT_PAGES.includes(f)) { e.preventDefault(); showToast('Página em construção — em breve disponível'); } }
-      });
-    });
+    navLinks.querySelectorAll('a').forEach(link => { link.addEventListener('click', e => { closeMenu(); const href = link.getAttribute('href'); if (href && !href.startsWith('#')) { const f = href.split('/').pop(); if (!BUILT_PAGES.includes(f)) { e.preventDefault(); showToast('Página em construção, em breve disponível'); } } }); });
     const navbar = document.getElementById('navbar');
     window.addEventListener('scroll', () => { navbar.style.boxShadow = window.scrollY > 10 ? '0 2px 12px rgba(0,0,0,0.10)' : '0 1px 0 #e2e8f0'; });
+
+    (function(){
+      const slides = document.querySelectorAll('.hero-slide');
+      const dots = document.querySelectorAll('.carousel-dot');
+      let current = 0, timer;
+      function goTo(n) { slides[current].classList.remove('active'); dots[current].classList.remove('active'); current = (n + slides.length) % slides.length; slides[current].classList.add('active'); dots[current].classList.add('active'); }
+      function autoPlay() { timer = setInterval(() => goTo(current + 1), 5000); }
+      document.querySelector('.carousel-next').addEventListener('click', () => { clearInterval(timer); goTo(current + 1); autoPlay(); });
+      document.querySelector('.carousel-prev').addEventListener('click', () => { clearInterval(timer); goTo(current - 1); autoPlay(); });
+      dots.forEach((d, i) => d.addEventListener('click', () => { clearInterval(timer); goTo(i); autoPlay(); }));
+      autoPlay();
+    })();
   </script>
 </body>
 </html>
